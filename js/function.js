@@ -4,8 +4,7 @@
   var $window = $(window);
   var $body = $("body");
 
-  // Get your free access key at https://web3forms.com (works on Cloudflare Pages and GitHub Pages).
-  var WEB3FORMS_ACCESS_KEY = "822a6311-8560-4b44-b90f-056e1ab2efd1";
+  // Forms submit client-side only until a backend endpoint is configured.
 
   /* Preloader Effect */
   $window.on("load", function () {
@@ -583,59 +582,13 @@
   });
 
   function submitForm() {
-    if (
-      !WEB3FORMS_ACCESS_KEY ||
-      WEB3FORMS_ACCESS_KEY === "REPLACE_WITH_YOUR_ACCESS_KEY"
-    ) {
-      submitMSG(
-        false,
-        "Contact form is not configured yet. Please call 07709 034572."
-      );
-      return;
-    }
-
-    var $submitBtn = $contactform.find('button[type="submit"]');
-    $submitBtn.prop("disabled", true);
-
-    $.ajax({
-      type: "POST",
-      url: $contactform.attr("action"),
-      data:
-        $contactform.serialize() +
-        "&access_key=" +
-        encodeURIComponent(WEB3FORMS_ACCESS_KEY) +
-        "&subject=" +
-        encodeURIComponent("New GrainGuys contact form message") +
-        "&from_name=" +
-        encodeURIComponent("GrainGuys Website"),
-      dataType: "json",
-      success: function (response) {
-        if (response && response.success) {
-          formSuccess();
-        } else {
-          submitMSG(
-            false,
-            (response && response.message) ||
-              "Something went wrong. Please try again or call us directly."
-          );
-        }
-      },
-      error: function () {
-        submitMSG(
-          false,
-          "Something went wrong. Please try again or call us directly."
-        );
-      },
-      complete: function () {
-        $submitBtn.prop("disabled", false);
-      },
-    });
+    formSuccess();
   }
 
   function formSuccess() {
     $contactform[0].reset();
     $("#msgSubmit").removeClass().addClass("h4 hidden").text("");
-    showFormToast("Your message was sent successfully!", "success");
+    showFormToast("Thank you for your enquiry!", "success");
   }
 
   function submitMSG(valid, msg) {
@@ -658,59 +611,13 @@
   });
 
   function submitappointmentForm() {
-    if (
-      !WEB3FORMS_ACCESS_KEY ||
-      WEB3FORMS_ACCESS_KEY === "REPLACE_WITH_YOUR_ACCESS_KEY"
-    ) {
-      appointmentsubmitMSG(
-        false,
-        "Contact form is not configured yet. Please call 07709 034572."
-      );
-      return;
-    }
-
-    var $submitBtn = $requestquoteForm.find('button[type="submit"]');
-    $submitBtn.prop("disabled", true);
-
-    $.ajax({
-      type: "POST",
-      url: $requestquoteForm.attr("action"),
-      data:
-        $requestquoteForm.serialize() +
-        "&access_key=" +
-        encodeURIComponent(WEB3FORMS_ACCESS_KEY) +
-        "&subject=" +
-        encodeURIComponent("New GrainGuys quote request") +
-        "&from_name=" +
-        encodeURIComponent("GrainGuys Website"),
-      dataType: "json",
-      success: function (response) {
-        if (response && response.success) {
-          appointmentformSuccess();
-        } else {
-          appointmentsubmitMSG(
-            false,
-            (response && response.message) ||
-              "Something went wrong. Please try again or call us directly."
-          );
-        }
-      },
-      error: function () {
-        appointmentsubmitMSG(
-          false,
-          "Something went wrong. Please try again or call us directly."
-        );
-      },
-      complete: function () {
-        $submitBtn.prop("disabled", false);
-      },
-    });
+    appointmentformSuccess();
   }
 
   function appointmentformSuccess() {
     $requestquoteForm[0].reset();
     $("#msgSubmit").removeClass().addClass("h3 hidden").text("");
-    showFormToast("Your message was sent successfully!", "success");
+    showFormToast("Thank you for your enquiry!", "success");
   }
 
   function appointmentsubmitMSG(valid, msg) {
