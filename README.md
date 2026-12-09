@@ -28,13 +28,10 @@ The repository contains the full front-end codebase, assets, and lightweight PHP
 
 ### Pages and Layouts
 
-- **Home** — Three variants: standard (`index.html`), slider hero (`index-slider.html`), and video hero (`index-video.html`)
+- **Home** — `index.html`
 - **About Us** — Company story, mission, vision, and experience counters
-- **Services** — Service grid with nine dedicated detail pages (`service-general-repairs.html`, `service-furniture-assembly.html`, and more)
-- **Projects** — Portfolio listing and project detail pages
-- **Blog** — Article listing and single post template
-- **Team** — Team roster and individual member pages
-- **Galleries** — Image and video gallery pages
+- **Services** — Service grid with eight dedicated detail pages (`service-general-repairs.html`, `service-furniture-assembly.html`, and more)
+- **Projects** — Portfolio listing and 19 project detail pages
 - **Support pages** — Testimonials, FAQs, 404, and Contact
 
 ### Interactive Elements
@@ -67,31 +64,17 @@ The repository contains the full front-end codebase, assets, and lightweight PHP
 ```
 GrainGuys/
 ├── index.html                 # Main homepage
-├── index-slider.html          # Homepage with slider hero
-├── index-video.html           # Homepage with video hero
 ├── about.html                 # About page
 ├── services.html              # Services listing
-├── service-general-repairs.html # General repairs service detail
-├── service-furniture-assembly.html
-├── service-painting-decorating.html
-├── service-kitchen-fitting.html
-├── service-flooring-tiling.html
-├── service-custom-woodwork.html
-├── service-shop-counter-construction.html
-├── service-bespoke-design-work.html
-├── service-general-handyman.html
+├── service-*.html             # Eight service detail pages
 ├── projects.html              # Project portfolio
-├── project-single.html        # Project detail template
-├── blog.html                  # Blog listing
-├── blog-single.html           # Blog post template
-├── team.html                  # Team listing
-├── team-single.html           # Team member detail
+├── project-*.html             # Project detail pages
 ├── testimonials.html          # Customer testimonials
-├── image-gallery.html         # Photo gallery
-├── video-gallery.html         # Video gallery
 ├── faqs.html                  # Frequently asked questions
 ├── contact.html               # Contact page
 ├── 404.html                   # Not found page
+├── robots.txt                 # Crawler directives + sitemap pointer
+├── sitemap.xml                # XML sitemap for indexable pages
 ├── form-process.php           # Contact form handler (legacy; contact uses Web3Forms)
 ├── css/
 │   ├── bootstrap.min.css      # Bootstrap framework

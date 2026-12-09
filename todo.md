@@ -73,7 +73,7 @@ Email subject is set in JS: `New GrainGuys contact form message`.
 
 ## 2. Appointment / quote form — Web3Forms
 
-The homepage (and `about.html`, `index-slider.html`, `index-video.html`) use `#requestquoteForm`, which now posts to Web3Forms via `js/function.js` (same `WEB3FORMS_ACCESS_KEY` as the contact form).
+The homepage and `about.html` use `#requestquoteForm`, which now posts to Web3Forms via `js/function.js` (same `WEB3FORMS_ACCESS_KEY` as the contact form).
 
 ### What is already done
 
