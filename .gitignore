@@ -16,3 +16,10 @@ desktop.ini
 
 # Logs
 *.log
+
+# Node (one-off perf tooling)
+node_modules/
+package.json
+package-lock.json
+_perf_*.js
+_seo_*.js

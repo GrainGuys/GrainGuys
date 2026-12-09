@@ -25,6 +25,9 @@
     <meta name="twitter:image" content="https://grainguys.co.uk/images/faq-handyman-image.png">
     <!-- Favicon Icon -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+    <link rel="preload" as="image" href="images/hero-bg.webp" type="image/webp">
+    <link rel="preload" as="font" href="fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/inter-latin-700-normal.woff2" type="font/woff2" crossorigin>
     <!-- Bootstrap Css -->
     <link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
     <!-- SlickNav Css -->
@@ -34,24 +37,23 @@
     <!-- Font Awesome Icon Css-->
     <link href="css/all.min.css" rel="stylesheet" media="screen">
     <!-- Animated Css -->
-    <link href="css/animate.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
     <!-- Magnific Popup Core Css File -->
-    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/magnific-popup.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/magnific-popup.css"></noscript>
     <!-- Mouse Cursor Css File -->
-    <link rel="stylesheet" href="css/mousecursor.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/mousecursor.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/mousecursor.css"></noscript>
     <!-- Main Custom Css -->
     <link href="css/custom.css" rel="stylesheet" media="screen">
 </head>
 
 <body>
     <!-- Preloader Start -->
-    <div class="preloader">
+    <div class="preloader" aria-hidden="true">
         <div class="loading-container">
             <div class="loading"></div>
-            <div id="loading-icon"><img src="images/loader.png" alt="Loading"></div>
         </div>
     </div>
     <!-- Preloader End -->
@@ -62,7 +64,10 @@
                 <div class="container">
                     <!-- Logo Start -->
                     <a class="navbar-brand" href="index.html">
-                        <img src="images/logo.png" alt="GrainGuys logo">
+                        <picture>
+                                <source type="image/webp" srcset="images/logo.webp">
+                                <img src="images/logo.png" alt="GrainGuys logo" width="320" height="108" style="max-width:100%;height:auto">
+                            </picture>
                     </a>
                     <!-- Logo End -->
                     <!-- Main Menu Start -->
@@ -120,17 +125,26 @@
                                 <div class="satisfy-customer-images">
                                     <div class="satisfy-customer-image">
                                         <figure class="image-anime reveal">
-                                            <img src="images/satisfy-customer-img-1.jpg" alt="Happy GrainGuys customer in Birmingham">
+                                            <picture>
+                                <source type="image/webp" srcset="images/satisfy-customer-img-1.webp">
+                                <img src="images/satisfy-customer-img-1.jpg" alt="Happy GrainGuys customer in Birmingham" width="60" height="60" style="max-width:100%;height:auto">
+                            </picture>
                                         </figure>
                                     </div>
                                     <div class="satisfy-customer-image">
                                         <figure class="image-anime reveal">
-                                            <img src="images/satisfy-customer-img-2.jpg" alt="Satisfied homeowner after handyman work" loading="lazy" decoding="async">
+                                            <picture>
+                                <source type="image/webp" srcset="images/satisfy-customer-img-2.webp">
+                                <img src="images/satisfy-customer-img-2.jpg" alt="Satisfied homeowner after handyman work" loading="lazy" decoding="async" width="60" height="60" style="max-width:100%;height:auto">
+                            </picture>
                                         </figure>
                                     </div>
                                     <div class="satisfy-customer-image">
                                         <figure class="image-anime reveal">
-                                            <img src="images/satisfy-customer-img-3.jpg" alt="GrainGuys customer review portrait" loading="lazy" decoding="async">
+                                            <picture>
+                                <source type="image/webp" srcset="images/satisfy-customer-img-3.webp">
+                                <img src="images/satisfy-customer-img-3.jpg" alt="GrainGuys customer review portrait" loading="lazy" decoding="async" width="60" height="60" style="max-width:100%;height:auto">
+                            </picture>
                                         </figure>
                                     </div>
                                 </div>
@@ -138,7 +152,7 @@
                                 <!-- Satisfy Customer Content Start -->
                                 <div class="satisfy-customer-content">
                                     <h3>Customer Satisfaction</h3>
-                                    <p><span class="counter">9.8</span> /10 on Checkatrade</p>
+                                    <p>9.8 /10 on Checkatrade</p>
                                 </div>
                                 <!-- Satisfy Customer Content End -->
                             </div>
@@ -166,7 +180,10 @@
                     <!-- About Us Image Start -->
                     <div class="about-us-image">
                         <figure class="image-anime reveal">
-                            <img src="images/about-image.jpg" alt="" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/webp" srcset="images/about-image.webp">
+                                <img src="images/about-image.jpg" alt="" loading="lazy" decoding="async" width="593" height="543" style="max-width:100%;height:auto">
+                            </picture>
                         </figure>
                     </div>
                     <!-- About Us Image End -->
@@ -216,7 +233,10 @@
                             </div>
                             <div class="about-owner-info-body wow fadeInUp" data-wow-delay="0.2s">
                                 <div class="about-owner-signature">
-                                    <img src="images/about-owner-signature.png" alt="" loading="lazy" decoding="async">
+                                    <picture>
+                                <source type="image/webp" srcset="images/about-owner-signature.webp">
+                                <img src="images/about-owner-signature.png" alt="" loading="lazy" decoding="async" width="467" height="200" style="max-width:100%;height:auto">
+                            </picture>
                                 </div>
                                 <div class="about-owner-info-content">
                                     <h3>GrainGuys</h3>
@@ -228,7 +248,10 @@
                         <!-- About Owner Image Start -->
                         <div class="about-owner-image">
                             <figure class="image-anime reveal">
-                                <img src="images/about-owner-image.jpg" alt="" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/about-owner-image.webp">
+                                <img src="images/about-owner-image.jpg" alt="" loading="lazy" decoding="async" width="944" height="630" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <!-- About Owner Image End -->
@@ -410,7 +433,10 @@
                         <a href="project-kitchen-fitting.html" class="project-item-link" aria-label="Kitchen Fitting and Worktop Install"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-kitchen-fitting-thumb.png" alt="Kitchen fitting project with fitted cabinets and timber-effect worktops in Birmingham" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-kitchen-fitting-thumb.webp">
+                                <img src="images/project-kitchen-fitting-thumb.png" alt="Kitchen fitting project with fitted cabinets and timber-effect worktops in Birmingham" loading="lazy" decoding="async" width="1024" height="768" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                             <div class="project-btn">
                                 <a href="project-kitchen-fitting.html"><img src="images/arrow-white.svg" alt="" loading="lazy" decoding="async"></a>
@@ -428,7 +454,10 @@
                         <a href="project-cream-shaker-kitchen-fitting.html" class="project-item-link" aria-label="Cream Shaker Kitchen Fitting"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-cream-shaker-kitchen-fitting-thumb.png" alt="Cream shaker kitchen fitting project with grey worktops and fitted cabinets" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-cream-shaker-kitchen-fitting-thumb.webp">
+                                <img src="images/project-cream-shaker-kitchen-fitting-thumb.png" alt="Cream shaker kitchen fitting project with grey worktops and fitted cabinets" loading="lazy" decoding="async" width="980" height="980" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                             <div class="project-btn">
                                 <a href="project-cream-shaker-kitchen-fitting.html"><img src="images/arrow-white.svg" alt="" loading="lazy" decoding="async"></a>
@@ -446,7 +475,10 @@
                         <a href="project-white-kitchen-refit.html" class="project-item-link" aria-label="White Kitchen Refit"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-white-kitchen-refit-thumb.png" alt="White kitchen refit with fitted units and marble-effect backsplash" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-white-kitchen-refit-thumb.webp">
+                                <img src="images/project-white-kitchen-refit-thumb.png" alt="White kitchen refit with fitted units and marble-effect backsplash" loading="lazy" decoding="async" width="819" height="1024" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                             <div class="project-btn">
                                 <a href="project-white-kitchen-refit.html"><img src="images/arrow-white.svg" alt="" loading="lazy" decoding="async"></a>
@@ -464,7 +496,10 @@
                         <a href="project-wardrobe-assembly.html" class="project-item-link" aria-label="Wardrobe Assembly"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-wardrobe-assembly-thumb.png" alt="Mirrored sliding-door wardrobe assembly project with shelving" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-wardrobe-assembly-thumb.webp">
+                                <img src="images/project-wardrobe-assembly-thumb.png" alt="Mirrored sliding-door wardrobe assembly project with shelving" loading="lazy" decoding="async" width="819" height="1024" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                             <div class="project-btn">
                                 <a href="project-wardrobe-assembly.html"><img src="images/arrow-white.svg" alt="" loading="lazy" decoding="async"></a>
@@ -482,7 +517,10 @@
                         <a href="project-fitted-wardrobe-assembly.html" class="project-item-link" aria-label="Fitted Wardrobe Assembly"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-fitted-wardrobe-assembly-thumb.png" alt="Fitted wardrobe assembly project with shaker doors and internal storage" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-fitted-wardrobe-assembly-thumb.webp">
+                                <img src="images/project-fitted-wardrobe-assembly-thumb.png" alt="Fitted wardrobe assembly project with shaker doors and internal storage" loading="lazy" decoding="async" width="830" height="1024" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                             <div class="project-btn">
                                 <a href="project-fitted-wardrobe-assembly.html"><img src="images/arrow-white.svg" alt="" loading="lazy" decoding="async"></a>
@@ -500,7 +538,10 @@
                         <a href="project-bathroom-tiling-fitting.html" class="project-item-link" aria-label="Tiling and Bathroom Fitting"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-bathroom-tiling-fitting-thumb.png" alt="Completed tiled bathroom with walk-in shower and fitted fixtures" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-bathroom-tiling-fitting-thumb.webp">
+                                <img src="images/project-bathroom-tiling-fitting-thumb.png" alt="Completed tiled bathroom with walk-in shower and fitted fixtures" loading="lazy" decoding="async" width="768" height="1024" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                             <div class="project-btn">
                                 <a href="project-bathroom-tiling-fitting.html"><img src="images/arrow-white.svg" alt="" loading="lazy" decoding="async"></a>
@@ -610,12 +651,18 @@
                     <div class="our-skill-images">
                         <div class="our-skill-image-1">
                             <figure class="image-anime reveal">
-                                <img src="images/our-skill-image-1.jpg" alt="" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/our-skill-image-1.webp">
+                                <img src="images/our-skill-image-1.jpg" alt="" loading="lazy" decoding="async" width="462" height="480" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <div class="our-skill-image-2">
                             <figure class="image-anime reveal">
-                                <img src="images/our-skill-image-2.jpg" alt="" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/our-skill-image-2.webp">
+                                <img src="images/our-skill-image-2.jpg" alt="" loading="lazy" decoding="async" width="354" height="443" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <div class="contact-us-circle">
@@ -827,7 +874,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-1.webp">
+                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -853,7 +903,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-2.webp">
+                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -879,7 +932,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-3.webp">
+                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -905,7 +961,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-4.webp">
+                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -931,7 +990,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-5.webp">
+                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -957,7 +1019,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-6.webp">
+                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -983,7 +1048,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-1.webp">
+                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1009,7 +1077,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-2.webp">
+                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1035,7 +1106,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-3.webp">
+                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1061,7 +1135,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-4.webp">
+                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1087,7 +1164,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-5.webp">
+                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1113,7 +1193,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-6.webp">
+                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1139,7 +1222,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-1.webp">
+                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1165,7 +1251,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-2.webp">
+                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1191,7 +1280,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-3.webp">
+                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1217,7 +1309,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-4.webp">
+                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1243,7 +1338,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-5.webp">
+                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1269,7 +1367,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-6.webp">
+                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1295,7 +1396,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-1.webp">
+                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1321,7 +1425,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-2.webp">
+                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1347,7 +1454,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-3.webp">
+                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1373,7 +1483,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-4.webp">
+                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1399,7 +1512,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-5.webp">
+                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1425,7 +1541,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-6.webp">
+                                <img src="images/author-6.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1451,7 +1570,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-1.webp">
+                                <img src="images/author-1.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1477,7 +1599,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-2.webp">
+                                <img src="images/author-2.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1503,7 +1628,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-3.webp">
+                                <img src="images/author-3.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1529,7 +1657,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-4.webp">
+                                <img src="images/author-4.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1555,7 +1686,10 @@
                                     <div class="testimonial-item">
                                         <div class="author-image">
                                             <figure class="image-anime">
-                                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async">
+                                                <picture>
+                                <source type="image/webp" srcset="images/author-5.webp">
+                                <img src="images/author-5.jpg" alt="" loading="lazy" decoding="async" width="80" height="80" style="max-width:100%;height:auto">
+                            </picture>
                                             </figure>
                                         </div>
                                         <div class="author-content">
@@ -1707,7 +1841,10 @@
                     <div class="faqs-image">
                         <div class="faq-image">
                             <figure class="image-anime">
-                                <img src="images/faq-handyman-image.png" alt="GrainGuys handyman reaching for tools, ready for repairs and home projects across the West Midlands" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/faq-handyman-image.webp">
+                                <img src="images/faq-handyman-image.png" alt="GrainGuys handyman reaching for tools, ready for repairs and home projects across the West Midlands" loading="lazy" decoding="async" width="1024" height="682" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                     </div>
@@ -1726,7 +1863,10 @@
                     <div class="about-footer">
                         <!-- Footer Logo Start -->
                         <div class="footer-logo">
-                            <img src="images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/webp" srcset="images/logo.webp">
+                                <img src="images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async" width="320" height="108" style="max-width:100%;height:auto">
+                            </picture>
                         </div>
                         <!-- Footer Logo End -->
                         <!-- Footer Contact Box Start -->
@@ -1840,11 +1980,11 @@
     <!-- Parallax js -->
     <script src="js/parallaxie.js" defer></script>
     <!-- MagicCursor js file -->
-    <script src="js/gsap.min.js"></script>
+    <script src="js/gsap.min.js" defer></script>
     <script src="js/magiccursor.js" defer></script>
     <!-- Text Effect js file -->
     <script src="js/SplitText.js" defer></script>
-    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/ScrollTrigger.min.js" defer></script>
     <!-- Wow js file -->
     <script src="js/wow.min.js" defer></script>
     <!-- Main Custom js file -->

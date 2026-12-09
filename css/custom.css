@@ -38,6 +38,38 @@
 /************************************/
 /*** 	 01. Global Variables	  ***/
 /************************************/
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("../fonts/inter-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/inter-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/inter-latin-700-normal.woff2") format("woff2");
+}
+
 :root {
 	--primary-color: #2D3C4C;
 	--secondary-color: #F5F7F9;
@@ -393,24 +425,25 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	pointer-events: none;
 }
 
 .loading-container,
 .loading {
-	height: 100px;
+	height: 56px;
 	position: relative;
-	width: 100px;
+	width: 56px;
 	border-radius: 100%;
 }
 
 .loading-container {
-	margin: 40px auto;
+	margin: 0 auto;
 }
 
 .loading {
-	border: 1px solid transparent;
+	border: 2px solid transparent;
 	border-color: transparent var(--white-color) transparent var(--white-color);
-	animation: rotate-loading 1.5s linear 0s infinite normal;
+	animation: rotate-loading 1s linear 0s infinite normal;
 	transform-origin: 50% 50%;
 }
 
@@ -420,10 +453,7 @@ body {
 }
 
 #loading-icon {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
+	display: none;
 }
 
 #loading-icon img {
@@ -481,6 +511,7 @@ body {
 	right: 0;
 	transform: translateY(-50%);
 	background: url('../images/icon-sub-heading.png') no-repeat;
+	background: url('../images/icon-sub-heading.webp') no-repeat;
 	background-position: right center;
 	background-size: cover;
 	width: 24px;
@@ -834,6 +865,7 @@ header.main-header .header-sticky.active {
 .hero {
 	position: relative;
 	background: url('../images/hero-bg.jpg') no-repeat;
+	background: url('../images/hero-bg.webp') no-repeat;
 	background-position: center center;
 	background-size: cover;
 	padding: 225px 0 120px;
@@ -1058,6 +1090,7 @@ header.main-header .header-sticky.active {
 	left: 0;
 	transform: translateY(-56%);
 	background: url('../images/section-bg-shape-1.png') no-repeat;
+	background: url('../images/section-bg-shape-1.webp') no-repeat;
 	background-position: top left;
 	background-size: contain;
 	width: 300px;
@@ -1172,6 +1205,7 @@ header.main-header .header-sticky.active {
 /************************************/
 .our-services {
 	background-image: url('../images/services-bg.png');
+	background-image: url('../images/services-bg.webp');
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -1212,6 +1246,7 @@ header.main-header .header-sticky.active {
 	width: 100%;
 	height: 100%;
 	background-image: url('../images/service-item-bg.png');
+	background-image: url('../images/service-item-bg.webp');
 	background-repeat: no-repeat;
 	background-size: auto;
 	background-position: center center;
@@ -1510,6 +1545,7 @@ header.main-header .header-sticky.active {
 .our-work-process {
 	padding: 100px 0;
 	background-image: url('../images/work-process-bg.png');
+	background-image: url('../images/work-process-bg.webp');
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -1748,6 +1784,7 @@ header.main-header .header-sticky.active {
 /************************************/
 .why-choose-us {
 	background-image: url('../images/why-choose-us-bg.png');
+	background-image: url('../images/why-choose-us-bg.webp');
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -1778,6 +1815,7 @@ header.main-header .header-sticky.active {
 	line-height: 1.5em;
 	padding-left: 30px;
 	background-image: url('../images/icon-sub-heading.png');
+	background-image: url('../images/icon-sub-heading.webp');
 	background-repeat: no-repeat;
 	background-position: left top 1px;
 	background-size: 22px auto;
@@ -1838,6 +1876,7 @@ header.main-header .header-sticky.active {
 	position: relative;
 	padding: 100px 0 50px;
 	background: url('../images/testimonial-bg.png') no-repeat;
+	background: url('../images/testimonial-bg.webp') no-repeat;
 	background-position: center center;
 	background-size: auto;
 	overflow: visible;
@@ -2328,7 +2367,7 @@ header.main-header .header-sticky.active {
 /************************************/
 .our-team {
 	padding: 100px 0 70px;
-	background-image: url('../images/team-bg.png');
+	background-image: none;
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -2486,6 +2525,7 @@ header.main-header .header-sticky.active {
 /************************************/
 .main-footer {
 	background: url('../images/footer-bg.png'), var(--primary-color);
+	background: url('../images/footer-bg.webp'), var(--primary-color);
 	background-repeat: no-repeat;
 	background-position: center top;
 	background-size: cover;
@@ -2686,6 +2726,7 @@ header.main-header .header-sticky.active {
 .page-header {
 	position: relative;
 	background: url('../images/page-header-bg.jpg') no-repeat center center;
+	background: url('../images/page-header-bg.webp') no-repeat center center;
 	background-size: cover;
 	padding: 225px 0 120px;
 }
@@ -2745,6 +2786,7 @@ header.main-header .header-sticky.active {
 .our-approach {
 	padding: 100px 0;
 	background-image: url('../images/our-approach-bg.png');
+	background-image: url('../images/our-approach-bg.webp');
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -3224,6 +3266,7 @@ header.main-header .header-sticky.active {
 	line-height: 1.4em;
 	padding-right: 30px;
 	background-image: url('../images/icon-sub-heading.png');
+	background-image: url('../images/icon-sub-heading.webp');
 	background-repeat: no-repeat;
 	background-position: right top 1px;
 	background-size: 22px auto;
@@ -3649,6 +3692,7 @@ body.service-template-bespoke .page-service-single + .page-services {
 	line-height: 1.4em;
 	padding-right: 30px;
 	background-image: url('../images/icon-sub-heading.png');
+	background-image: url('../images/icon-sub-heading.webp');
 	background-repeat: no-repeat;
 	background-position: right top 1px;
 	background-size: 22px auto;
@@ -3785,7 +3829,8 @@ body.service-template-bespoke .page-service-single + .page-services {
 }
 
 .service-entry-content-item {
-	background-image: url(../images/icon-sub-heading.png);
+	background-image: url('../images/icon-sub-heading.png');
+	background-image: url('../images/icon-sub-heading.webp');
 	background-repeat: no-repeat;
 	background-position: right top 1px;
 	background-size: 24px auto;
@@ -4773,6 +4818,7 @@ body.service-template-showcase .page-service-single {
 	line-height: 1.4em;
 	padding-right: 30px;
 	background-image: url('../images/icon-sub-heading.png');
+	background-image: url('../images/icon-sub-heading.webp');
 	background-repeat: no-repeat;
 	background-position: right top 1px;
 	background-size: 22px auto;
@@ -5201,6 +5247,7 @@ body.project-photo-viewer-open {
 	line-height: 1.4em;
 	padding-right: 30px;
 	background-image: url('../images/icon-sub-heading.png');
+	background-image: url('../images/icon-sub-heading.webp');
 	background-repeat: no-repeat;
 	background-position: right top 1px;
 	background-size: 22px auto;

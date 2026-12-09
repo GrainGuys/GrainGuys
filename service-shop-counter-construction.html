@@ -25,6 +25,9 @@
     <meta name="twitter:image" content="https://grainguys.co.uk/images/logo.png">
     <!-- Favicon Icon -->
     <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+    <link rel="preload" as="font" href="fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/inter-latin-700-normal.woff2" type="font/woff2" crossorigin>
+
     <!-- Bootstrap Css -->
     <link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
     <!-- SlickNav Css -->
@@ -34,25 +37,23 @@
     <!-- Font Awesome Icon Css-->
     <link href="css/all.min.css" rel="stylesheet" media="screen">
     <!-- Animated Css -->
-    <link href="css/animate.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
     <!-- Magnific Popup Core Css File -->
-    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/magnific-popup.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/magnific-popup.css"></noscript>
     <!-- Mouse Cursor Css File -->
-    <link rel="stylesheet" href="css/mousecursor.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/mousecursor.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/mousecursor.css"></noscript>
     <!-- Main Custom Css -->
     <link href="css/custom.css" rel="stylesheet" media="screen">
 </head>
 
 <body class="inner-page service-page service-template-bespoke service-shop-counter-construction">
     <!-- Preloader Start -->
-    <div class="preloader">
+    <div class="preloader" aria-hidden="true">
         <div class="loading-container">
             <div class="loading"></div>
-            <div id="loading-icon"><img src="images/loader.png" alt="Loading"></div>
         </div>
     </div>
     <!-- Preloader End -->
@@ -63,7 +64,10 @@
                 <div class="container">
                     <!-- Logo Start -->
                     <a class="navbar-brand" href="index.html">
-                        <img src="images/logo.png" alt="GrainGuys logo">
+                        <picture>
+                                <source type="image/webp" srcset="images/logo.webp">
+                                <img src="images/logo.png" alt="GrainGuys logo" width="320" height="108" style="max-width:100%;height:auto">
+                            </picture>
                     </a>
                     <!-- Logo End -->
                     <!-- Main Menu Start -->
@@ -159,7 +163,10 @@
                         <div class="sidebar-cta-box wow fadeInUp" data-wow-delay="0.2s">
                             <!-- Sidebar Cta Logo Start -->
                             <div class="sidebar-cta-logo">
-                                <img src="images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/logo.webp">
+                                <img src="images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async" width="320" height="108" style="max-width:100%;height:auto">
+                            </picture>
                             </div>
                             <!-- Sidebar Cta Logo End -->
                             <!-- Sidebar CTA Content Start -->
@@ -186,7 +193,10 @@
                         <!-- Page Single Image Start -->
                         <div class="page-single-image">
                             <figure class="image-anime reveal">
-                                <img src="images/shop-counter-image.png" alt="Custom retail shop counters with glass display cabinets and slatwall built by GrainGuys in Birmingham" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/shop-counter-image.webp">
+                                <img src="images/shop-counter-image.png" alt="Custom retail shop counters with glass display cabinets and slatwall built by GrainGuys in Birmingham" loading="lazy" decoding="async" width="1000" height="745" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <!-- Page Single Image End -->
@@ -262,7 +272,10 @@
                                     <!-- Service Entry Image Start -->
                                     <div class="service-entry-image">
                                         <figure class="image-anime reveal">
-                                            <img src="images/shop-counter-why-choose-image.png" alt="Curved oak retail reception counter with slatwall display built by GrainGuys in Birmingham" loading="lazy" decoding="async">
+                                            <picture>
+                                <source type="image/webp" srcset="images/shop-counter-why-choose-image.webp">
+                                <img src="images/shop-counter-why-choose-image.png" alt="Curved oak retail reception counter with slatwall display built by GrainGuys in Birmingham" loading="lazy" decoding="async" width="1000" height="843" style="max-width:100%;height:auto">
+                            </picture>
                                         </figure>
                                     </div>
                                     <!-- Service Entry Image End -->
@@ -526,7 +539,10 @@
                         <a href="project-media-wall-storage.html" class="project-item-link" aria-label="Media Wall & Storage"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-media-wall-storage-thumb.png" alt="Media Wall & Storage project in Birmingham by GrainGuys" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-media-wall-storage-thumb.webp">
+                                <img src="images/project-media-wall-storage-thumb.png" alt="Media Wall & Storage project in Birmingham by GrainGuys" loading="lazy" decoding="async" width="1024" height="768" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <div class="project-content">
@@ -539,7 +555,10 @@
                         <a href="project-alcove-storage-shelving.html" class="project-item-link" aria-label="Alcove Storage & Shelving"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-alcove-storage-shelving-thumb.png" alt="Alcove Storage & Shelving project in Birmingham by GrainGuys" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-alcove-storage-shelving-thumb.webp">
+                                <img src="images/project-alcove-storage-shelving-thumb.png" alt="Alcove Storage & Shelving project in Birmingham by GrainGuys" loading="lazy" decoding="async" width="1024" height="682" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <div class="project-content">
@@ -552,7 +571,10 @@
                         <a href="project-kitchen-fitting.html" class="project-item-link" aria-label="Kitchen Fitting & Worktop Install"></a>
                         <div class="project-image">
                             <figure class="image-anime">
-                                <img src="images/project-kitchen-fitting-thumb.png" alt="Kitchen Fitting & Worktop Install project in Birmingham by GrainGuys" loading="lazy" decoding="async">
+                                <picture>
+                                <source type="image/webp" srcset="images/project-kitchen-fitting-thumb.webp">
+                                <img src="images/project-kitchen-fitting-thumb.png" alt="Kitchen Fitting & Worktop Install project in Birmingham by GrainGuys" loading="lazy" decoding="async" width="1024" height="768" style="max-width:100%;height:auto">
+                            </picture>
                             </figure>
                         </div>
                         <div class="project-content">
@@ -579,7 +601,10 @@
                     <div class="about-footer">
                         <!-- Footer Logo Start -->
                         <div class="footer-logo">
-                            <img src="images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/webp" srcset="images/logo.webp">
+                                <img src="images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async" width="320" height="108" style="max-width:100%;height:auto">
+                            </picture>
                         </div>
                         <!-- Footer Logo End -->
                         <!-- Footer Contact Box Start -->
@@ -693,11 +718,11 @@
     <!-- Parallax js -->
     <script src="js/parallaxie.js" defer></script>
     <!-- MagicCursor js file -->
-    <script src="js/gsap.min.js"></script>
+    <script src="js/gsap.min.js" defer></script>
     <script src="js/magiccursor.js" defer></script>
     <!-- Text Effect js file -->
     <script src="js/SplitText.js" defer></script>
-    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/ScrollTrigger.min.js" defer></script>
     <!-- Wow js file -->
     <script src="js/wow.min.js" defer></script>
     <!-- Main Custom js file -->
