@@ -6,7 +6,9 @@
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    // Serve root 404.html with HTTP 404 for unknown routes (GitHub Pages does this automatically).
+    "not_found_handling": "404-page"
   },
   "compatibility_flags": [
     "nodejs_compat"

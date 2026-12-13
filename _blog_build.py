@@ -404,16 +404,22 @@ def preloader() -> str:
 
 
 def header_nav(prefix: str) -> str:
-    return f"""    <header class="main-header">
+    # Match homepage header markup/comments so blog shares the same nav chrome.
+    # Blog pages omit body.inner-page so the header overlays .page-header like .hero.
+    return f"""    <!-- Header Start -->
+    <header class="main-header">
         <div class="header-sticky">
             <nav class="navbar navbar-expand-lg">
                 <div class="container">
+                    <!-- Logo Start -->
                     <a class="navbar-brand" href="{prefix}index.html">
                         <picture>
                                 <source type="image/webp" srcset="{prefix}images/logo.webp">
                                 <img src="{prefix}images/logo.png" alt="GrainGuys logo" width="320" height="108" style="max-width:100%;height:auto">
                             </picture>
                     </a>
+                    <!-- Logo End -->
+                    <!-- Main Menu Start -->
                     <div class="collapse navbar-collapse main-menu">
                         <div class="nav-menu-wrapper">
                             <ul class="navbar-nav ms-auto" id="menu">
@@ -426,16 +432,20 @@ def header_nav(prefix: str) -> str:
                                 <li class="nav-item"><a class="nav-link" href="{prefix}contact.html">Contact Us</a></li>
                             </ul>
                         </div>
+                        <!-- Header Btn Start -->
                         <div class="header-btn">
                             <a href="{prefix}contact.html" class="btn-default btn-highlighted">Contact Form</a>
                         </div>
+                        <!-- Header Btn End -->
                     </div>
+                    <!-- Main Menu End -->
                     <div class="navbar-toggle"></div>
                 </div>
             </nav>
             <div class="responsive-menu"></div>
         </div>
-    </header>"""
+    </header>
+    <!-- Header End -->"""
 
 
 def footer_block(prefix: str) -> str:
@@ -617,7 +627,7 @@ def build_listing() -> str:
         prefix="",
     )}
 </head>
-<body class="inner-page">
+<body>
 {preloader()}
 {header_nav("")}
     <div class="page-header">
@@ -797,7 +807,7 @@ def build_article(article: dict) -> str:
     <meta property="article:modified_time" content="{article['updated']}">
     <meta property="article:section" content="{esc(article['category'])}">
 </head>
-<body class="inner-page">
+<body>
 {preloader()}
 {header_nav(prefix)}
     <div class="page-header">
