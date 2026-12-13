@@ -39,9 +39,6 @@
     <!-- Animated Css -->
     <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
-    <!-- Magnific Popup Core Css File -->
-    <link rel="stylesheet" href="css/magnific-popup.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="css/magnific-popup.css"></noscript>
     <!-- Mouse Cursor Css File -->
     <link rel="stylesheet" href="css/mousecursor.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="css/mousecursor.css"></noscript>
@@ -57,6 +54,25 @@
         </div>
     </div>
     <!-- Preloader End -->
+    <script>
+    (function () {
+      function dismissPreloader() {
+        var el = document.querySelector(".preloader");
+        if (!el || el.getAttribute("data-hidden")) return;
+        el.setAttribute("data-hidden", "true");
+        el.classList.add("preloader--done");
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 400);
+      }
+      setTimeout(dismissPreloader, 1000);
+      if (document.readyState === "complete") {
+        dismissPreloader();
+      } else {
+        window.addEventListener("load", dismissPreloader);
+      }
+    })();
+    </script>
     <!-- Header Start -->
     <header class="main-header">
         <div class="header-sticky">
@@ -414,37 +430,38 @@
                             <h3>Contact Form</h3>
                             <!-- Request Quote Form Start -->
                             <div class="request-quote-form">
-                                <form id="requestquoteForm" action="#" method="POST">
+                                <form id="requestquoteForm" action="https://api.web3forms.com/submit" method="POST" data-toggle="validator">
                                     <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
                                     <div class="row">
                                         <div class="form-group col-md-6 mb-4">
-                                            <input type="text" name="name" class="form-control" id="name"
-                                                placeholder="First Name" required data-error="First name is required">
+                                            <input type="text" name="name" class="form-control" id="quote-name"
+                                                placeholder="Name" required data-error="Name is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
-                                            <input type="email" name="email" class="form-control" id="email"
+                                            <input type="email" name="email" class="form-control" id="quote-email"
                                                 placeholder="Email" required
                                                 data-error="Please enter a valid email">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
-                                            <input type="text" name="phone" class="form-control" id="phone"
+                                            <input type="text" name="phone" class="form-control" id="quote-phone"
                                                 placeholder="Phone" required
                                                 data-error="Phone number is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
-                                            <input type="date" name="date" class="form-control" id="datepicker" required data-error="Date is required" />
+                                            <input type="date" name="date" id="preferred-date" class="form-control"
+                                                required data-error="Preferred date is required" aria-label="Preferred date">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
-                                            <input type="text" name="distance" class="form-control" id="distance"
+                                            <input type="text" name="location" class="form-control" id="project-location"
                                                 placeholder="Project Location" required data-error="Project location is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
-                                            <select name="urgency" class="form-control form-select" id="movetype"
+                                            <select name="urgency" class="form-control form-select" id="urgency"
                                                 required data-error="Please select urgency">
                                                 <option value="" disabled selected>Project Urgency</option>
                                                 <option value="standard">Standard</option>
@@ -466,6 +483,11 @@
                                                 <option value="shop_counter">Shop Counter Construction</option>
                                                 <option value="general">General Handyman Services</option>
                                             </select>
+                                            <div class="help-block with-errors"></div>
+                                        </div>
+                                        <div class="form-group col-md-12 mb-4">
+                                            <textarea name="message" class="form-control" id="quote-message" rows="3"
+                                                placeholder="Tell us about the job (optional)"></textarea>
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-12">
@@ -1577,10 +1599,6 @@
                                 <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
                                 <span>Facebook</span>
                             </a>
-                            <a href="https://nextdoor.co.uk/pages/harry-builders-birmingham-gb-eng/" class="review-platform-link" data-platform="nextdoor" data-review-url="https://nextdoor.co.uk/pages/harry-builders-birmingham-gb-eng/" title="Nextdoor reviews" target="_blank" rel="noopener noreferrer">
-                                <span class="review-platform-icon">ND</span>
-                                <span>Nextdoor</span>
-                            </a>
                         </div>
                     </div>
                     <!-- Review Platforms End -->
@@ -1636,7 +1654,6 @@
                                 <img src="images/icon-mail.svg" alt="" loading="lazy" decoding="async">
                             </div>
                             <div class="footer-contact-content">
-                                <p><a href="mailto:support@grainguys.com">support@grainguys.com</a></p>
                                 <p><a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
                             </div>
                         </div>
@@ -1658,14 +1675,8 @@
                     <!-- Footer Newsletter Form Start -->
                     <div class="footer-links footer-newsletter-form">
                         <h3>Stay Connected</h3>
-                        <p>Subscribe for alerts, our latest blog posts, thoughts, and insights</p>
-                        <form id="newslettersForm" action="#" method="POST">
-                            <div class="form-group">
-                                <input type="email" name="mail" class="form-control" id="mail"
-                                    placeholder="Enter your email address" required>
-                                <button type="submit" class="btn-default btn-highlighted">Subscribe</button>
-                            </div>
-                        </form>
+                        <p>Call or email for a free quote — we reply as soon as we can.</p>
+                        <p class="footer-stay-connected-links"><a href="tel:07709034572">07709 034572</a><br><a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
                     </div>
                     <!-- Footer Newsletter Form End -->
                 </div>
@@ -1684,7 +1695,6 @@
                                 <li><a href="https://www.facebook.com/share/1ZdZhPX12e/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
                                 <li><a href="https://www.tiktok.com/@grain.guys7?_r=1&amp;_t=ZN-97aWIJd8MlC" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></li>
                                 <li><a href="https://www.instagram.com/grain_guys?igsh=bGgzYnAzMmdzZWVu&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
-                                <li><a href="https://nextdoor.co.uk/pages/harry-builders-birmingham-gb-eng/" target="_blank" rel="noopener noreferrer" aria-label="Nextdoor"><span class="footer-social-text">ND</span></a></li>
                             </ul>
                         </div>
                         <!-- Footer Social Link End -->
@@ -1703,13 +1713,10 @@
     <script src="js/validator.min.js"></script>
     <!-- SlickNav js file -->
     <script src="js/jquery.slicknav.js"></script>
-    <!-- Swiper js file -->
-    <script src="js/swiper-bundle.min.js"></script>
-    <!-- Counter js file -->
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.counterup.min.js"></script>
-    <!-- Magnific js file -->
-    <script src="js/jquery.magnific-popup.min.js"></script>
+    <!-- Swiper / counters — deferred so they cannot block function.js / first paint -->
+    <script src="js/swiper-bundle.min.js" defer></script>
+    <script src="js/jquery.waypoints.min.js" defer></script>
+    <script src="js/jquery.counterup.min.js" defer></script>
     <!-- SmoothScroll -->
     <script src="js/SmoothScroll.js" defer></script>
     <!-- Parallax js -->
@@ -1722,8 +1729,8 @@
     <script src="js/ScrollTrigger.min.js" defer></script>
     <!-- Wow js file -->
     <script src="js/wow.min.js" defer></script>
-    <!-- Main Custom js file -->
-    <script src="js/function.js"></script>
+    <!-- Main Custom js file — defer so Swiper/counter scripts above are available -->
+    <script src="js/function.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1758,8 +1765,7 @@
     "https://www.checkatrade.com/trades/grainguys",
     "https://www.facebook.com/share/1ZdZhPX12e/?mibextid=wwXIfr",
     "https://www.instagram.com/grain_guys?igsh=bGgzYnAzMmdzZWVu&utm_source=qr",
-    "https://www.tiktok.com/@grain.guys7?_r=1&_t=ZN-97aWIJd8MlC",
-    "https://nextdoor.co.uk/pages/harry-builders-birmingham-gb-eng/"
+    "https://www.tiktok.com/@grain.guys7?_r=1&_t=ZN-97aWIJd8MlC"
   ],
   "priceRange": "££"
 }

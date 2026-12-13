@@ -1,4 +1,4 @@
-# Cloudflare Workers static assets — exclude dev/build metadata
+# Cloudflare Workers / Pages static assets — exclude non-public files
 .git/
 **/.git/**
 node_modules/
@@ -6,12 +6,22 @@ node_modules/
 .cursor/
 .vscode/
 .idea/
+.github/
 
 # Git pack files (can exceed 25 MiB during CI builds)
 *.pack
 *.idx
 *.rev
 *.bitmap
+
+# Docs / tooling (not part of the live site)
+todo.md
+README.md
+form-process.php
+_*.py
+_*.js
+package.json
+package-lock.json
 
 # OS / editor / secrets
 .DS_Store

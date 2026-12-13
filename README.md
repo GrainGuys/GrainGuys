@@ -1,61 +1,38 @@
 # GrainGuys
 
-Official website for **GrainGuys** — a professional handyman and carpentry service offering reliable repairs, assembly, painting, flooring, and custom woodwork for homeowners and businesses.
+Official website for **GrainGuys** — a professional handyman and carpentry service offering reliable repairs, assembly, painting, flooring, and custom woodwork for homeowners and businesses across Birmingham and the West Midlands.
+
+Live site: [https://grainguys.co.uk](https://grainguys.co.uk)
 
 ---
 
 ## Project Overview
 
-GrainGuys is a static, multi-page marketing website built to showcase services, portfolio work, team information, and customer engagement features. The site presents GrainGuys as a dependable, skilled handyman brand with clear calls to action for free quotes and contact.
-
-The repository contains the full front-end codebase, assets, and lightweight PHP handlers for form submissions.
-
----
-
-## Purpose and Goals
-
-| Goal | Description |
-|------|-------------|
-| **Lead generation** | Drive inquiries through contact forms, appointment booking, and prominent “free quote” CTAs |
-| **Service discovery** | Present eight core service categories with dedicated detail pages |
-| **Trust building** | Highlight testimonials, project galleries, team profiles, and FAQs |
-| **Brand presence** | Deliver a polished, responsive experience that reflects professional craftsmanship |
-| **Maintainability** | Keep the codebase organized for straightforward content updates and deployment |
+Static, multi-page marketing site (HTML/CSS/JS) for services, projects, testimonials, FAQs, and lead capture. No PHP runtime required.
 
 ---
 
 ## Features
 
-### Pages and Layouts
+- **Home, About, Services** (8 detail pages), **Projects** (18 detail pages), Testimonials, FAQs, Contact, 404
+- Responsive nav (SlickNav), Swiper carousels on home/about, GSAP/WOW motion (respects `prefers-reduced-motion`)
+- Contact + quote forms via **Web3Forms** (see [`todo.md`](todo.md))
+- SEO: unique meta, canonicals, Open Graph, `robots.txt`, `sitemap.xml`, JSON-LD
+- Performance: WebP images, self-hosted Inter, deferred non-critical JS/CSS
 
-- **Home** — `index.html`
-- **About Us** — Company story, mission, vision, and experience counters
-- **Services** — Service grid with eight dedicated detail pages (`service-general-repairs.html`, `service-furniture-assembly.html`, and more)
-- **Projects** — Portfolio listing and 19 project detail pages
-- **Support pages** — Testimonials, FAQs, 404, and Contact
-
-### Interactive Elements
-
-- Responsive navigation with mobile menu (SlickNav)
-- Hero sliders and carousels (Swiper)
-- Scroll-triggered animations (WOW.js, GSAP, ScrollTrigger)
-- Image and video lightboxes (Magnific Popup)
-- Animated counters and parallax sections
-- Custom cursor effects
-- Contact and appointment forms with client-side validation
-- PHP mail handler for form processing (`form-process.php`)
+---
 
 ## Technology Stack
 
 | Layer | Technologies |
 |-------|--------------|
-| **Markup & styling** | HTML5, CSS3, Bootstrap 5 |
-| **Scripting** | JavaScript (ES5-compatible), jQuery 3.7 |
-| **Animation** | GSAP, ScrollTrigger, SplitText, WOW.js, Animate.css |
-| **UI components** | Swiper, SlickNav, Magnific Popup, jQuery CounterUp, Waypoints |
-| **Typography** | Google Fonts — Inter |
-| **Icons** | Font Awesome |
-| **Backend (forms)** | PHP (`mail()` for contact and appointment submissions) |
+| Markup & styling | HTML5, CSS3, Bootstrap 5 |
+| Scripting | JavaScript, jQuery 3.7 |
+| Animation | GSAP, ScrollTrigger, SplitText, WOW.js |
+| UI | Swiper, SlickNav, CounterUp (where used) |
+| Typography | Self-hosted Inter (WOFF2) |
+| Icons | Font Awesome |
+| Forms | Web3Forms (free) |
 
 ---
 
@@ -63,178 +40,66 @@ The repository contains the full front-end codebase, assets, and lightweight PHP
 
 ```
 GrainGuys/
-├── index.html                 # Main homepage
-├── about.html                 # About page
-├── services.html              # Services listing
-├── service-*.html             # Eight service detail pages
-├── projects.html              # Project portfolio
-├── project-*.html             # Project detail pages
-├── testimonials.html          # Customer testimonials
-├── faqs.html                  # Frequently asked questions
-├── contact.html               # Contact page
-├── 404.html                   # Not found page
-├── robots.txt                 # Crawler directives + sitemap pointer
-├── sitemap.xml                # XML sitemap for indexable pages
-├── form-process.php           # Contact form handler (legacy; contact uses Web3Forms)
-├── css/
-│   ├── bootstrap.min.css      # Bootstrap framework
-│   ├── custom.css             # Project-specific styles
-│   └── …                      # Plugin stylesheets
-├── js/
-│   ├── function.js            # Main site logic
-│   ├── jquery-3.7.1.min.js    # jQuery
-│   └── …                      # Plugin scripts
-├── images/                    # Logos, icons, photos, SVG assets
-└── README.md                  # This file
+├── index.html                 # Homepage
+├── about.html
+├── services.html / service-*.html
+├── projects.html / project-*.html
+├── testimonials.html, faqs.html, contact.html, 404.html
+├── robots.txt, sitemap.xml
+├── css/                       # Bootstrap, custom.css, plugins
+├── js/                        # function.js + plugins
+├── fonts/                     # Inter WOFF2
+├── images/                    # Logos, photos (JPG/PNG + WebP)
+├── todo.md                    # Forms key + deploy checklist
+├── .assetsignore              # Cloudflare static exclusions
+└── .github/workflows/pages.yml
 ```
 
 ---
 
 ## Getting Started
 
-### Prerequisites
-
-- A modern web browser (Chrome, Firefox, Safari, or Edge)
-- A local web server for full functionality (recommended)
-- PHP 7.4+ with `mail()` configured (required only for form submission handlers)
-
-### Local Development
-
-**Option 1 — PHP built-in server (includes form handlers)**
-
 ```bash
-git clone git@github.com:GrainGuys/GrainGuys.git
+git clone <repo-url>
 cd GrainGuys
-php -S localhost:8000
-```
-
-Open [http://localhost:8000](http://localhost:8000) in your browser.
-
-**Option 2 — Static preview (HTML/CSS/JS only)**
-
-Open any `.html` file directly in a browser, or use a simple static server:
-
-```bash
-# Using Python
-python -m http.server 8000
-
-# Using Node.js (npx)
 npx serve .
+# or: python -m http.server 8000
 ```
 
-> **Note:** Form submissions require PHP. Static preview will display pages but cannot process contact or appointment forms.
+Open [http://localhost:8000](http://localhost:8000).
 
-### Form Configuration
+### Forms
 
-Before deploying, update the recipient email in the PHP handlers:
+1. Create a free key at [web3forms.com](https://web3forms.com) for `info@grainguys.com`
+2. In `js/function.js` set:
+   ```js
+   var WEB3FORMS_ACCESS_KEY = "your-key-here";
+   ```
+3. Test contact + quote forms with network access
 
-1. Open `form-process.php` and set `$to` to your business email address (legacy PHP host only)
-2. Ensure your hosting environment supports PHP `mail()` or replace with an SMTP library
-
-### GitHub Pages (Dev & Demo)
-
-The site is hosted free on **GitHub Pages** for development and demo previews.
-
-| | |
-|---|---|
-| **Live demo** | [https://grainguys.github.io/GrainGuys/](https://grainguys.github.io/GrainGuys/) |
-| **Source branch** | `master` (repository root) |
-| **Cost** | Free |
-
-Every push to `master` triggers the [Deploy to GitHub Pages](.github/workflows/pages.yml) workflow and updates the demo site automatically (usually within 1–2 minutes).
-
-**How it works:** GitHub Actions uploads the repository as a static artifact and deploys it via the official Pages pipeline (no Jekyll, no server required).
-
-**Demo limitations on GitHub Pages:**
-
-- Contact and appointment forms show a demo message instead of sending email (PHP is not supported on GitHub Pages)
-- For live form handling, deploy to a PHP-capable host (see Production Deployment below)
-
-**Enable or reconfigure Pages** (org admins):
-
-In the GitHub UI: **Settings → Pages → Source: GitHub Actions**.
-
-Or via CLI:
-
-```bash
-gh api --method PUT /repos/GrainGuys/GrainGuys/pages -f "build_type=workflow"
-```
-
-### Production Deployment
-
-Deploy the repository contents to any web host that supports static files. For form functionality, choose a host with PHP support (e.g., shared hosting, VPS, or a PHP-enabled platform).
-
-Typical deployment steps:
-
-1. Upload all files to the web root (`public_html`, `www`, or equivalent)
-2. Verify `form-process.php` permissions and mail settings (if using PHP hosting)
-3. Test contact and appointment forms in production
-4. Point your domain DNS to the hosting provider
+Details: [`todo.md`](todo.md).
 
 ---
 
-## Development Workflow
+## Deployment
 
-1. **Clone the repository** and create a feature branch from `main`
-2. **Run locally** using the PHP or static server commands above
-3. **Edit content** directly in HTML files
-4. **Style changes** go in `css/custom.css`; avoid editing vendor/minified files under `css/` and `js/`
-5. **Behavior changes** go in `js/function.js`
-6. **Test responsively** across mobile, tablet, and desktop breakpoints
-7. **Open a pull request** with a clear description of changes
+**GitHub Pages:** push to `master` runs [`.github/workflows/pages.yml`](.github/workflows/pages.yml), which publishes a filtered `_site` artifact (excludes docs/tooling).
 
-### Branch Naming
+**Cloudflare:** domain DNS is on Cloudflare; optional Pages cutover is documented in `todo.md`. `.assetsignore` excludes non-public files for Workers/Pages static assets.
 
-| Prefix | Use case |
-|--------|----------|
-| `feature/` | New pages, sections, or functionality |
-| `fix/` | Bug fixes and broken layout corrections |
-| `content/` | Copy, image, and metadata updates |
-| `chore/` | Dependencies, tooling, or housekeeping |
-
-### Commit Messages
-
-Write concise, imperative commit messages:
-
-```
-Add shop counter service to homepage grid
-Fix mobile navigation overlap on contact page
-Update testimonial copy on about page
-```
+NAP for schema/footer: Birmingham / West Midlands / B42 · `07709 034572` · `info@grainguys.com`
 
 ---
 
-## Contribution Guidelines
+## Development Notes
 
-Contributions are welcome from team members and collaborators. Please follow these guidelines:
-
-1. **Fork or branch** — Never commit directly to `main` for non-trivial changes
-2. **Keep changes focused** — One logical change per pull request
-3. **Match existing style** — Follow indentation, naming, and HTML structure conventions already in the codebase
-4. **Do not modify vendor files** — Update `custom.css` and `function.js` instead of minified libraries
-5. **Test before submitting** — Verify pages load, links work, and forms behave as expected
-6. **Document significant changes** — Update this README when adding pages, dependencies, or deployment steps
-
-### Pull Request Checklist
-
-- [ ] Pages render correctly on mobile and desktop
-- [ ] No broken internal links
-- [ ] Custom styles are in `custom.css`, not inline (unless matching existing patterns)
-- [ ] Form endpoints updated if email routing changed
-- [ ] No secrets or credentials committed
+- Styles: `css/custom.css` (avoid editing vendor CSS)
+- Behaviour: `js/function.js`
+- Do not invent business data (reviews, street address, ratings)
+- Never commit Web3Forms keys or `.env` secrets
 
 ---
 
 ## License
 
 Copyright © GrainGuys. All rights reserved.
-
-This repository and its contents are proprietary. Unauthorized copying, distribution, or use outside of the GrainGuys organization is prohibited unless explicit written permission is granted.
-
----
-
-## Contact
-
-For business inquiries, visit the [Contact page](contact.html) on the live site or call **07709 034572**.
-
-For repository or development questions, open an issue in this GitHub repository or contact the maintainers through the GrainGuys organization.

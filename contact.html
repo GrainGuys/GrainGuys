@@ -31,16 +31,11 @@
     <link href="css/bootstrap.min.css" rel="stylesheet" media="screen">
     <!-- SlickNav Css -->
     <link href="css/slicknav.min.css" rel="stylesheet">
-    <!-- Swiper Css -->
-    <link rel="stylesheet" href="css/swiper-bundle.min.css">
     <!-- Font Awesome Icon Css-->
     <link href="css/all.min.css" rel="stylesheet" media="screen">
     <!-- Animated Css -->
     <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
-    <!-- Magnific Popup Core Css File -->
-    <link rel="stylesheet" href="css/magnific-popup.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="css/magnific-popup.css"></noscript>
     <!-- Mouse Cursor Css File -->
     <link rel="stylesheet" href="css/mousecursor.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="css/mousecursor.css"></noscript>
@@ -56,6 +51,25 @@
         </div>
     </div>
     <!-- Preloader End -->
+    <script>
+    (function () {
+      function dismissPreloader() {
+        var el = document.querySelector(".preloader");
+        if (!el || el.getAttribute("data-hidden")) return;
+        el.setAttribute("data-hidden", "true");
+        el.classList.add("preloader--done");
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 400);
+      }
+      setTimeout(dismissPreloader, 1000);
+      if (document.readyState === "complete") {
+        dismissPreloader();
+      } else {
+        window.addEventListener("load", dismissPreloader);
+      }
+    })();
+    </script>
     <!-- Header Start -->
     <header class="main-header">
         <div class="header-sticky">
@@ -147,7 +161,7 @@
                         <!-- Section Title End -->
                         <!-- Contact Form Start -->
                         <div class="contact-form">
-                            <form id="contactForm" action="#" method="POST"
+                            <form id="contactForm" action="https://api.web3forms.com/submit" method="POST"
                                 data-toggle="validator" class="wow fadeInUp" data-wow-delay="0.2s">
                                 <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
                                 <div class="row">
@@ -249,7 +263,6 @@
                                 <img src="images/icon-mail.svg" alt="" loading="lazy" decoding="async">
                             </div>
                             <div class="footer-contact-content">
-                                <p><a href="mailto:support@grainguys.com">support@grainguys.com</a></p>
                                 <p><a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
                             </div>
                         </div>
@@ -271,14 +284,8 @@
                     <!-- Footer Newsletter Form Start -->
                     <div class="footer-links footer-newsletter-form">
                         <h3>Stay Connected</h3>
-                        <p>Subscribe for alerts, latest blogs, thoughts, and insights from us</p>
-                        <form id="newslettersForm" action="#" method="POST">
-                            <div class="form-group">
-                                <input type="email" name="mail" class="form-control" id="mail"
-                                    placeholder="Enter your email address" required>
-                                <button type="submit" class="btn-default btn-highlighted">Subscribe</button>
-                            </div>
-                        </form>
+                        <p>Call or email for a free quote — we reply as soon as we can.</p>
+                        <p class="footer-stay-connected-links"><a href="tel:07709034572">07709 034572</a><br><a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
                     </div>
                     <!-- Footer Newsletter Form End -->
                 </div>
@@ -297,7 +304,6 @@
                                 <li><a href="https://www.facebook.com/share/1ZdZhPX12e/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
                                 <li><a href="https://www.tiktok.com/@grain.guys7?_r=1&amp;_t=ZN-97aWIJd8MlC" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a></li>
                                 <li><a href="https://www.instagram.com/grain_guys?igsh=bGgzYnAzMmdzZWVu&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
-                                <li><a href="https://nextdoor.co.uk/pages/harry-builders-birmingham-gb-eng/" target="_blank" rel="noopener noreferrer" aria-label="Nextdoor"><span class="footer-social-text">ND</span></a></li>
                             </ul>
                         </div>
                         <!-- Footer Social Link End -->
@@ -316,13 +322,6 @@
     <script src="js/validator.min.js"></script>
     <!-- SlickNav js file -->
     <script src="js/jquery.slicknav.js"></script>
-    <!-- Swiper js file -->
-    <script src="js/swiper-bundle.min.js"></script>
-    <!-- Counter js file -->
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.counterup.min.js"></script>
-    <!-- Magnific js file -->
-    <script src="js/jquery.magnific-popup.min.js"></script>
     <!-- SmoothScroll -->
     <script src="js/SmoothScroll.js" defer></script>
     <!-- Parallax js -->
@@ -371,8 +370,7 @@
     "https://www.checkatrade.com/trades/grainguys",
     "https://www.facebook.com/share/1ZdZhPX12e/?mibextid=wwXIfr",
     "https://www.instagram.com/grain_guys?igsh=bGgzYnAzMmdzZWVu&utm_source=qr",
-    "https://www.tiktok.com/@grain.guys7?_r=1&_t=ZN-97aWIJd8MlC",
-    "https://nextdoor.co.uk/pages/harry-builders-birmingham-gb-eng/"
+    "https://www.tiktok.com/@grain.guys7?_r=1&_t=ZN-97aWIJd8MlC"
   ],
   "priceRange": "££"
 }

@@ -4,50 +4,33 @@
   var $window = $(window);
   var $body = $("body");
 
-  // Forms submit client-side only until a backend endpoint is configured.
+  // Web3Forms — paste free access key from https://web3forms.com (registered to info@grainguys.com)
+  var WEB3FORMS_ACCESS_KEY = "REPLACE_WITH_YOUR_ACCESS_KEY";
+  var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  var prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Preloader Effect */
+  /* Preloader Effect — backup; early vanilla dismiss runs in each HTML page */
   function hidePreloader() {
     var $preloader = $(".preloader");
-    if (!$preloader.length || $preloader.data("hidden")) return;
-    $preloader.data("hidden", true).fadeOut(400, function () {
+    if (!$preloader.length || $preloader.data("hidden") || $preloader.hasClass("preloader--done")) {
+      return;
+    }
+    $preloader.attr("data-hidden", "true").data("hidden", true);
+    $preloader.addClass("preloader--done").fadeOut(400, function () {
       $preloader.remove();
     });
   }
   $window.on("load", hidePreloader);
-  // Fallback so a slow/blocked asset cannot leave the overlay stuck
-  setTimeout(hidePreloader, 1200);
-
-  /* Sticky Header */
-  if ($(".active-sticky-header").length) {
-    $window.on("resize", function () {
-      setHeaderHeight();
-    });
-
-    function setHeaderHeight() {
-      $("header.main-header").css(
-        "height",
-        $("header .header-sticky").outerHeight()
-      );
-    }
-
-    $window.on("scroll", function () {
-      var fromTop = $(window).scrollTop();
-      setHeaderHeight();
-      var headerHeight = $("header .header-sticky").outerHeight();
-      $("header .header-sticky").toggleClass(
-        "hide",
-        fromTop > headerHeight + 100
-      );
-      $("header .header-sticky").toggleClass("active", fromTop > 600);
-    });
-  }
+  setTimeout(hidePreloader, prefersReducedMotion ? 0 : 1200);
 
   /* Slick Menu JS */
   $("#menu").slicknav({
-    label: "",
+    label: "Menu",
     prependTo: ".responsive-menu",
   });
+  $(".slicknav_btn").attr("aria-label", "Open menu");
 
   if ($("a[href='#top']").length) {
     $(document).on("click", "a[href='#top']", function () {
@@ -57,20 +40,24 @@
   }
 
   /* Hero Slider Layout JS */
-  const hero_slider_layout = new Swiper(".hero-slider-layout .swiper", {
-    effect: "fade",
-    slidesPerView: 1,
-    speed: 1000,
-    spaceBetween: 0,
-    loop: true,
-    autoplay: {
-      delay: 4000,
-    },
-    pagination: {
-      el: ".hero-pagination",
-      clickable: true,
-    },
-  });
+  if (typeof Swiper !== "undefined" && $(".hero-slider-layout .swiper").length) {
+    new Swiper(".hero-slider-layout .swiper", {
+      effect: "fade",
+      slidesPerView: 1,
+      speed: prefersReducedMotion ? 0 : 1000,
+      spaceBetween: 0,
+      loop: true,
+      autoplay: prefersReducedMotion
+        ? false
+        : {
+            delay: 4000,
+          },
+      pagination: {
+        el: ".hero-pagination",
+        clickable: true,
+      },
+    });
+  }
 
   /* testimonial Slider JS */
   var testimonial_slider;
@@ -122,16 +109,18 @@
       });
   }
 
-  if ($(".testimonial-slider").length) {
+  if (typeof Swiper !== "undefined" && $(".testimonial-slider").length) {
     testimonial_slider = new Swiper(".testimonial-slider .swiper", {
       slidesPerView: 1,
-      speed: 1000,
+      speed: prefersReducedMotion ? 0 : 1000,
       spaceBetween: 30,
       loop: true,
       autoHeight: true,
-      autoplay: {
-        delay: 5000,
-      },
+      autoplay: prefersReducedMotion
+        ? false
+        : {
+            delay: 5000,
+          },
       pagination: {
         el: ".testimonial-pagination",
         clickable: true,
@@ -234,11 +223,14 @@
   }
 
   /* Init Counter */
-  if ($(".counter").length) {
+  if ($(".counter").length && typeof $.fn.counterUp !== "undefined") {
     $(".counter").counterUp({ delay: 6, time: 3000 });
   }
 
   function initHeavyMotion() {
+    if (prefersReducedMotion) {
+      return;
+    }
     /* Image Reveal Animation */
     if ($(".reveal").length && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
       gsap.registerPlugin(ScrollTrigger);
@@ -363,26 +355,28 @@
   }
 
   /* Zoom Gallery screenshot */
-  $(".gallery-items").magnificPopup({
-    delegate: "a",
-    type: "image",
-    closeOnContentClick: false,
-    closeBtnInside: false,
-    mainClass: "mfp-with-zoom",
-    image: {
-      verticalFit: true,
-    },
-    gallery: {
-      enabled: true,
-    },
-    zoom: {
-      enabled: true,
-      duration: 300, // don't foget to change the duration also in CSS
-      opener: function (element) {
-        return element.find("img");
+  if (typeof $.fn.magnificPopup !== "undefined" && $(".gallery-items").length) {
+    $(".gallery-items").magnificPopup({
+      delegate: "a",
+      type: "image",
+      closeOnContentClick: false,
+      closeBtnInside: false,
+      mainClass: "mfp-with-zoom",
+      image: {
+        verticalFit: true,
       },
-    },
-  });
+      gallery: {
+        enabled: true,
+      },
+      zoom: {
+        enabled: true,
+        duration: 300,
+        opener: function (element) {
+          return element.find("img");
+        },
+      },
+    });
+  }
 
   /* Project single page photo viewer dialog */
   function initProjectPhotoViewer() {
@@ -587,66 +581,133 @@
     toast.show();
   }
 
+  function web3formsConfigured() {
+    return (
+      WEB3FORMS_ACCESS_KEY &&
+      WEB3FORMS_ACCESS_KEY !== "REPLACE_WITH_YOUR_ACCESS_KEY"
+    );
+  }
+
+  function setFormSubmitting($form, isSubmitting) {
+    $form.find('button[type="submit"]').prop("disabled", isSubmitting);
+  }
+
+  function submitToWeb3Forms($form, subject, successMessage) {
+    if (!web3formsConfigured()) {
+      showFormToast(
+        "Form is not configured yet. Please call or email us instead.",
+        "error"
+      );
+      return;
+    }
+
+    var formEl = $form[0];
+    var formData = new FormData(formEl);
+
+    // Honeypot — bots that fill hidden botcheck never get a success toast
+    var botcheck = formData.get("botcheck");
+    if (botcheck) {
+      formEl.reset();
+      showFormToast("Thank you for your enquiry!", "success");
+      return;
+    }
+
+    formData.set("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.set("subject", subject);
+    formData.set("from_name", "GrainGuys website");
+
+    var email = formData.get("email");
+    if (email) {
+      formData.set("replyto", String(email));
+    }
+
+    var fname = formData.get("fname");
+    var lname = formData.get("lname");
+    var name = formData.get("name");
+    if (fname || lname) {
+      formData.set(
+        "name",
+        [fname, lname]
+          .filter(Boolean)
+          .map(String)
+          .join(" ")
+          .trim()
+      );
+    } else if (name) {
+      formData.set("name", String(name));
+    }
+
+    setFormSubmitting($form, true);
+
+    fetch(WEB3FORMS_ENDPOINT, {
+      method: "POST",
+      body: formData,
+    })
+      .then(function (response) {
+        return response.json().then(function (data) {
+          return { ok: response.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (result.ok && result.data && result.data.success) {
+          formEl.reset();
+          $form.find("#msgSubmit").removeClass().addClass("h3 hidden").text("");
+          showFormToast(successMessage, "success");
+        } else {
+          var errMsg =
+            (result.data && result.data.message) ||
+            "Something went wrong. Please try again or call us.";
+          showFormToast(errMsg, "error");
+        }
+      })
+      .catch(function () {
+        showFormToast(
+          "Could not send your message. Please try again or call us.",
+          "error"
+        );
+      })
+      .finally(function () {
+        setFormSubmitting($form, false);
+      });
+  }
+
   /* Contact form validation */
   var $contactform = $("#contactForm");
-  $contactform.validator({ focus: false }).on("submit", function (event) {
-    if (!event.isDefaultPrevented()) {
-      event.preventDefault();
-      submitForm();
-    }
-  });
-
-  function submitForm() {
-    formSuccess();
-  }
-
-  function formSuccess() {
-    $contactform[0].reset();
-    $("#msgSubmit").removeClass().addClass("h4 hidden").text("");
-    showFormToast("Thank you for your enquiry!", "success");
-  }
-
-  function submitMSG(valid, msg) {
-    if (valid) {
-      var msgClasses = "h4 text-success";
-    } else {
-      var msgClasses = "h4 text-danger";
-    }
-    $("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
+  if ($contactform.length) {
+    $contactform.validator({ focus: false }).on("submit", function (event) {
+      if (!event.isDefaultPrevented()) {
+        event.preventDefault();
+        submitToWeb3Forms(
+          $contactform,
+          "New GrainGuys contact form message",
+          "Thank you for your enquiry!"
+        );
+      }
+    });
   }
   /* Contact form validation end */
 
-  /* Appointment form validation */
+  /* Quote / appointment form validation */
   var $requestquoteForm = $("#requestquoteForm");
-  $requestquoteForm.validator({ focus: false }).on("submit", function (event) {
-    if (!event.isDefaultPrevented()) {
-      event.preventDefault();
-      submitappointmentForm();
-    }
-  });
-
-  function submitappointmentForm() {
-    appointmentformSuccess();
+  if ($requestquoteForm.length) {
+    $requestquoteForm.validator({ focus: false }).on("submit", function (event) {
+      if (!event.isDefaultPrevented()) {
+        event.preventDefault();
+        submitToWeb3Forms(
+          $requestquoteForm,
+          "New GrainGuys quote request",
+          "Thank you for your enquiry!"
+        );
+      }
+    });
   }
-
-  function appointmentformSuccess() {
-    $requestquoteForm[0].reset();
-    $("#msgSubmit").removeClass().addClass("h3 hidden").text("");
-    showFormToast("Thank you for your enquiry!", "success");
-  }
-
-  function appointmentsubmitMSG(valid, msg) {
-    if (valid) {
-      var msgClasses = "h3 text-success";
-    } else {
-      var msgClasses = "h3 text-danger";
-    }
-    $("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
-  }
-  /* Appointment form validation end */
+  /* Quote / appointment form validation end */
 
   /* Animated Wow Js — wait for deferred wow.min.js */
   function initWow() {
+    if (prefersReducedMotion) {
+      return;
+    }
     if (typeof WOW !== "undefined") {
       new WOW().init();
     }

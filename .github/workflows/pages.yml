@@ -24,10 +24,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Build publish directory
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '.cursor' \
+            --exclude '.vscode' \
+            --exclude '.idea' \
+            --exclude '.wrangler' \
+            --exclude 'node_modules' \
+            --exclude 'todo.md' \
+            --exclude 'README.md' \
+            --exclude 'form-process.php' \
+            --exclude '.assetsignore' \
+            --exclude '.gitignore' \
+            --exclude 'package.json' \
+            --exclude 'package-lock.json' \
+            --exclude '_site' \
+            --exclude '_*.py' \
+            --exclude '_*.js' \
+            --exclude '.env' \
+            --exclude '.env.*' \
+            ./ _site/
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
