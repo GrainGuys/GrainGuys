@@ -653,6 +653,7 @@
           formEl.reset();
           $form.find("#msgSubmit").removeClass().addClass("h3 hidden").text("");
           showFormToast(successMessage, "success");
+          $form.trigger("grainguys:form-success");
         } else {
           var errMsg =
             (result.data && result.data.message) ||

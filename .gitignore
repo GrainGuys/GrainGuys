@@ -17,6 +17,12 @@ desktop.ini
 # Logs
 *.log
 
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
+
 # Node (one-off perf tooling)
 node_modules/
 package.json
