@@ -5592,10 +5592,20 @@ body.project-photo-viewer-open {
 	margin-bottom: 18px;
 }
 
-.error-page-image img {
+.error-page-image picture {
+	display: inline-block;
+	max-width: min(100%, 280px);
 	width: 100%;
-	max-width: 280px;
+	line-height: 0;
+}
+
+.error-page-image img {
+	display: block;
+	width: 100%;
+	max-width: 100%;
 	height: auto;
+	aspect-ratio: 593 / 497;
+	object-fit: contain;
 }
 
 .error-page-content {
@@ -7056,8 +7066,8 @@ body.project-photo-viewer-open {
 		margin-bottom: 14px;
 	}
 
-	.error-page-image img {
-		max-width: 220px;
+	.error-page-image picture {
+		max-width: min(100%, 220px);
 	}
 
 	.error-page-content-body p,
