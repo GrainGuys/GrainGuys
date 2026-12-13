@@ -5584,17 +5584,18 @@ body.project-photo-viewer-open {
 /***   	31. 404 Error Page css	  ***/
 /************************************/
 .error-page {
-	padding: 100px 0;
+	padding: 40px 0 80px;
 }
 
 .error-page-image {
 	text-align: center;
-	margin-bottom: 30px;
+	margin-bottom: 18px;
 }
 
 .error-page-image img {
 	width: 100%;
-	max-width: 45%;
+	max-width: 280px;
+	height: auto;
 }
 
 .error-page-content {
@@ -5604,6 +5605,41 @@ body.project-photo-viewer-open {
 .error-page-content-body p,
 .error-page-content .section-title {
 	margin-bottom: 20px;
+}
+
+.error-page-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: center;
+	margin: 10px 0 24px;
+}
+
+.error-page-actions .btn-default {
+	margin: 0;
+	text-transform: none;
+}
+
+.error-page-quicklinks {
+	margin-bottom: 0;
+}
+
+.error-page-quicklinks a {
+	color: var(--primary-color);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.error-page-quicklinks a:hover,
+.error-page-quicklinks a:focus {
+	color: var(--accent-color);
+	text-decoration: underline;
+}
+
+.error-page-quicklinks span {
+	margin: 0 0.4em;
+	color: var(--text-color);
+	opacity: 0.55;
 }
 
 /************************************/
@@ -7013,15 +7049,15 @@ body.project-photo-viewer-open {
 	}
 
 	.error-page {
-		padding: 50px 0;
+		padding: 28px 0 60px;
 	}
 
 	.error-page-image {
-		margin-bottom: 20px;
+		margin-bottom: 14px;
 	}
 
 	.error-page-image img {
-		max-width: 80%;
+		max-width: 220px;
 	}
 
 	.error-page-content-body p,
