@@ -7789,6 +7789,456 @@ body.project-photo-viewer-open {
 	text-align: left;
 }
 
+/************************************/
+/***   Contact inquiry wizard	  ***/
+/************************************/
+.contact-wizard {
+	position: relative;
+}
+
+.wizard-progress {
+	margin-bottom: 28px;
+}
+
+.wizard-progress__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 12px;
+}
+
+.wizard-progress__label {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: var(--accent-color);
+}
+
+.wizard-progress__dots {
+	list-style: none;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+
+.wizard-progress__dots li {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--divider-color);
+	transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.wizard-progress__dots li.is-complete {
+	background: var(--primary-color);
+}
+
+.wizard-progress__dots li.is-active {
+	background: var(--accent-color);
+	transform: scale(1.2);
+}
+
+.wizard-progress__track {
+	height: 4px;
+	border-radius: 999px;
+	background: var(--secondary-color);
+	overflow: hidden;
+}
+
+.wizard-progress__fill {
+	height: 100%;
+	width: 25%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--accent-color), #b87935);
+	transition: width 0.35s ease;
+}
+
+.wizard-header {
+	margin-bottom: 22px;
+}
+
+.wizard-step-title {
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--primary-color);
+	margin: 0 0 8px;
+	outline: none;
+}
+
+.wizard-step-hint {
+	margin: 0;
+	color: var(--text-color);
+	font-size: 16px;
+	line-height: 1.5;
+}
+
+.wizard-step-error {
+	background: rgba(230, 87, 87, 0.1);
+	border: 1px solid rgba(230, 87, 87, 0.35);
+	color: var(--error-color);
+	border-radius: 12px;
+	padding: 12px 16px;
+	margin: 0 0 18px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.wizard-panel {
+	display: none;
+}
+
+.wizard-panel.is-active {
+	display: block;
+}
+
+.wizard-panel--enter {
+	animation: wizardPanelIn 0.35s ease;
+}
+
+@keyframes wizardPanelIn {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.wizard-option-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.wizard-option-grid--urgency {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wizard-option-card {
+	appearance: none;
+	border: 1px solid var(--divider-color);
+	background: var(--white-color);
+	border-radius: 16px;
+	padding: 18px 16px;
+	text-align: left;
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+	color: inherit;
+	width: 100%;
+	min-height: 100%;
+	position: relative;
+}
+
+.wizard-option-card:hover {
+	border-color: rgba(205, 145, 73, 0.55);
+	transform: translateY(-2px);
+}
+
+.wizard-option-card:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+}
+
+.wizard-option-card.is-selected {
+	border-color: var(--accent-color);
+	background: linear-gradient(180deg, #fffaf3 0%, var(--white-color) 100%);
+	box-shadow: inset 0 0 0 1px rgba(205, 145, 73, 0.35);
+}
+
+.wizard-option-card__icon {
+	width: 48px;
+	height: 48px;
+	border-radius: 12px;
+	background: var(--secondary-color);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.wizard-option-card.is-selected .wizard-option-card__icon {
+	background: rgba(205, 145, 73, 0.15);
+}
+
+.wizard-option-card__icon img {
+	width: 28px;
+	height: 28px;
+	object-fit: contain;
+}
+
+.wizard-option-card__icon i {
+	font-size: 18px;
+	color: var(--primary-color);
+}
+
+.wizard-option-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	padding-right: 18px;
+}
+
+.wizard-option-card__body strong {
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--primary-color);
+	line-height: 1.3;
+}
+
+.wizard-option-card__body small {
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--text-color);
+}
+
+.wizard-option-card__check {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 1px solid var(--divider-color);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	color: transparent;
+	background: var(--white-color);
+	transition: all 0.2s ease;
+}
+
+.wizard-option-card.is-selected .wizard-option-card__check {
+	background: var(--accent-color);
+	border-color: var(--accent-color);
+	color: var(--white-color);
+}
+
+.wizard-chip-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.wizard-chip {
+	appearance: none;
+	border: 1px solid var(--divider-color);
+	background: var(--white-color);
+	border-radius: 999px;
+	padding: 11px 16px 11px 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--primary-color);
+	cursor: pointer;
+	transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.wizard-chip:hover {
+	border-color: rgba(205, 145, 73, 0.55);
+}
+
+.wizard-chip:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 2px;
+}
+
+.wizard-chip.is-selected {
+	background: var(--primary-color);
+	border-color: var(--primary-color);
+	color: var(--white-color);
+}
+
+.wizard-chip__check {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 1px solid currentColor;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 9px;
+	opacity: 0.45;
+}
+
+.wizard-chip.is-selected .wizard-chip__check {
+	opacity: 1;
+	background: var(--accent-color);
+	border-color: var(--accent-color);
+	color: var(--white-color);
+}
+
+.wizard-field-label {
+	display: block;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--primary-color);
+	margin-bottom: 8px;
+}
+
+.contact-form .wizard-form-control {
+	padding-left: 60px;
+}
+
+.contact-wizard .form-group i,
+.contact-wizard .form-group img {
+	z-index: 1;
+	pointer-events: none;
+	left: 18px;
+	top: 18px;
+}
+
+.contact-wizard .form-control:not(textarea) {
+	padding-left: 48px;
+}
+
+.contact-wizard .wizard-message-field {
+	min-height: 220px;
+	padding-left: 20px;
+	resize: vertical;
+}
+
+.wizard-summary-wrap {
+	background: var(--secondary-color);
+	border-radius: 16px;
+	padding: 18px 20px;
+	margin-bottom: 22px;
+}
+
+.wizard-summary {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 18px;
+	margin: 0;
+}
+
+.wizard-summary dt {
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--accent-color);
+	margin: 0 0 4px;
+}
+
+.wizard-summary dd {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--primary-color);
+	line-height: 1.35;
+}
+
+.wizard-message-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 8px;
+}
+
+.wizard-message-header .wizard-field-label {
+	margin-bottom: 0;
+}
+
+.wizard-regen-btn {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--accent-color);
+	font-size: 13px;
+	font-weight: 700;
+	padding: 0;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.wizard-regen-btn:hover,
+.wizard-regen-btn:focus-visible {
+	color: var(--primary-color);
+}
+
+.wizard-message-note {
+	margin: 10px 0 0;
+	font-size: 13px;
+	color: var(--text-color);
+}
+
+.wizard-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+	padding-top: 8px;
+}
+
+.wizard-actions .btn-default[hidden],
+.wizard-actions .wizard-btn-back[hidden] {
+	display: none !important;
+}
+
+.wizard-btn-back {
+	background: var(--secondary-color);
+	color: var(--primary-color);
+}
+
+.wizard-btn-back::before {
+	background: var(--primary-color);
+}
+
+.wizard-btn-back:hover {
+	color: var(--white-color);
+}
+
+.wizard-btn-back:disabled {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+@media only screen and (max-width: 991px) {
+	.wizard-option-grid,
+	.wizard-option-grid--urgency,
+	.wizard-summary {
+		grid-template-columns: 1fr;
+	}
+
+	.wizard-step-title {
+		font-size: 22px;
+	}
+}
+
+@media only screen and (max-width: 575px) {
+	.wizard-option-card {
+		padding: 14px;
+	}
+
+	.wizard-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.wizard-actions .btn-default {
+		width: 100%;
+		text-align: center;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,

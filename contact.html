@@ -118,8 +118,9 @@
                     <div class="contact-us-content">
                         <!-- Section Title Start -->
                         <div class="section-title">
-                            <h3 class="wow fadeInUp">Contact Form</h3>
-                            <h1 class="text-anime-style-2" data-cursor="-opaque">Get in <span>Touch</span></h1>
+                            <h3 class="wow fadeInUp">Free Quote</h3>
+                            <h1 class="text-anime-style-2" data-cursor="-opaque">Guided <span>Enquiry</span></h1>
+                            <p class="wow fadeInUp" data-wow-delay="0.15s">Answer a few quick questions and we’ll draft a clear project enquiry for you.</p>
                         </div>
                         <!-- Section Title End -->
                         <!-- Contact Info List Start -->
@@ -156,7 +157,7 @@
                     <div class="contact-us-form">
                         <!-- Section Title Start -->
                         <div class="section-title">
-                            <h2 class="text-anime-style-2" data-cursor="-opaque">Send Us a <span>Message</span></h2>
+                            <h2 class="text-anime-style-2" data-cursor="-opaque">Project <span>Enquiry</span></h2>
                         </div>
                         <!-- Section Title End -->
                         <!-- Contact Form Start -->
@@ -164,45 +165,121 @@
                             <form id="contactForm" action="https://api.web3forms.com/submit" method="POST"
                                 data-toggle="validator" class="wow fadeInUp" data-wow-delay="0.2s">
                                 <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
-                                <div class="row">
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="text" name="fname" class="form-control" id="fname"
-                                            placeholder="First Name" required data-error="First name is required">
-                                        <i class="fa-regular fa-user"></i>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="text" name="lname" class="form-control" id="lname"
-                                            placeholder="Last Name" required
-                                            data-error="Last name is required">
-                                        <i class="fa-regular fa-user"></i>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="email" name="email" class="form-control" id="email"
-                                            placeholder="Email Address" required
-                                            data-error="Please enter a valid email">
-                                        <i class="fa-regular fa-envelope"></i>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                    <div class="form-group col-md-6 mb-4">
-                                        <input type="text" name="phone" class="form-control" id="phone"
-                                            placeholder="Phone Number" required
-                                            data-error="Phone number is required">
-                                        <img src="images/icon-phone-primary.svg" alt="" loading="lazy" decoding="async">
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                    <div class="form-group col-md-12 mb-5">
-                                        <textarea name="message" class="form-control" id="message" rows="4"
-                                            placeholder="Message" required
-                                            data-error="Message is required"></textarea>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <div class="contact-form-btn">
-                                            <button type="submit" class="btn-default">Send Message</button>
-                                            <div id="msgSubmit" class="h3 hidden"></div>
+                                <input type="hidden" name="services" id="wizard-services" value="">
+                                <input type="hidden" name="urgency" id="wizard-urgency" value="">
+                                <input type="hidden" name="location" id="wizard-location-sync" value="">
+                                <input type="hidden" name="project_focus" id="wizard-details" value="">
+
+                                <div id="contactWizard" class="contact-wizard" data-step="service">
+                                    <div class="wizard-progress" aria-hidden="false">
+                                        <div class="wizard-progress__meta">
+                                            <span class="wizard-progress__label" data-wizard-progress-label>Step 1 of 4</span>
+                                            <ol class="wizard-progress__dots" aria-label="Enquiry progress">
+                                                <li data-wizard-dot="0" class="is-active" aria-current="step"><span class="visually-hidden">Service</span></li>
+                                                <li data-wizard-dot="1"><span class="visually-hidden">Focus</span></li>
+                                                <li data-wizard-dot="2"><span class="visually-hidden">Location &amp; timing</span></li>
+                                                <li data-wizard-dot="3"><span class="visually-hidden">Review &amp; send</span></li>
+                                            </ol>
                                         </div>
+                                        <div class="wizard-progress__track" role="presentation">
+                                            <div class="wizard-progress__fill" data-wizard-progress-fill style="width:25%"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="wizard-header">
+                                        <h3 class="wizard-step-title" data-wizard-step-title tabindex="-1">What do you need help with?</h3>
+                                        <p class="wizard-step-hint" data-wizard-step-hint>Choose the service that best matches your project.</p>
+                                    </div>
+
+                                    <p class="wizard-step-error" data-wizard-step-error hidden role="alert"></p>
+
+                                    <!-- Step 1: Service -->
+                                    <div class="wizard-panel is-active" data-wizard-panel="0">
+                                        <div class="wizard-option-grid" data-wizard-services role="group" aria-label="Service type"></div>
+                                    </div>
+
+                                    <!-- Step 2: Focus -->
+                                    <div class="wizard-panel" data-wizard-panel="1" hidden>
+                                        <div class="wizard-chip-grid" data-wizard-details role="group" aria-label="Project focus"></div>
+                                    </div>
+
+                                    <!-- Step 3: Logistics -->
+                                    <div class="wizard-panel" data-wizard-panel="2" hidden>
+                                        <label class="wizard-field-label" for="wizard-location">Project location</label>
+                                        <div class="form-group mb-4">
+                                            <input type="text" class="form-control wizard-form-control" id="wizard-location"
+                                                placeholder="e.g. Sutton Coldfield, B72" autocomplete="address-level2"
+                                                data-error="Project location is required">
+                                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                        </div>
+                                        <p class="wizard-field-label mb-3">How urgent is the work?</p>
+                                        <div class="wizard-option-grid wizard-option-grid--urgency" data-wizard-urgency role="group" aria-label="Project urgency"></div>
+                                    </div>
+
+                                    <!-- Step 4: Contact + message -->
+                                    <div class="wizard-panel" data-wizard-panel="3" hidden>
+                                        <div data-wizard-summary class="wizard-summary-wrap" aria-live="polite"></div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-4">
+                                                <label class="wizard-field-label" for="fname">First name</label>
+                                                <div class="form-group">
+                                                    <input type="text" name="fname" class="form-control" id="fname"
+                                                        placeholder="First Name" required data-error="First name is required" autocomplete="given-name">
+                                                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-4">
+                                                <label class="wizard-field-label" for="lname">Last name</label>
+                                                <div class="form-group">
+                                                    <input type="text" name="lname" class="form-control" id="lname"
+                                                        placeholder="Last Name" required
+                                                        data-error="Last name is required" autocomplete="family-name">
+                                                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-4">
+                                                <label class="wizard-field-label" for="email">Email</label>
+                                                <div class="form-group">
+                                                    <input type="email" name="email" class="form-control" id="email"
+                                                        placeholder="Email Address" required
+                                                        data-error="Please enter a valid email" autocomplete="email">
+                                                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 mb-4">
+                                                <label class="wizard-field-label" for="phone">Phone</label>
+                                                <div class="form-group">
+                                                    <input type="text" name="phone" class="form-control" id="phone"
+                                                        placeholder="Phone Number" required
+                                                        data-error="Phone number is required" autocomplete="tel">
+                                                    <img src="images/icon-phone-primary.svg" alt="" loading="lazy" decoding="async">
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 mb-3">
+                                                <div class="wizard-message-header">
+                                                    <label class="wizard-field-label" for="message">Your enquiry message</label>
+                                                    <button type="button" class="wizard-regen-btn" data-wizard-regen>Regenerate from answers</button>
+                                                </div>
+                                                <div class="form-group">
+                                                    <textarea name="message" class="form-control wizard-message-field" id="message" rows="10"
+                                                        placeholder="Your message" required
+                                                        data-error="Message is required"></textarea>
+                                                    <div class="help-block with-errors"></div>
+                                                </div>
+                                                <p class="wizard-message-note">Feel free to edit this before sending — we use it as your enquiry.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="wizard-actions">
+                                        <button type="button" class="btn-default wizard-btn-back" data-wizard-back hidden disabled>Back</button>
+                                        <button type="button" class="btn-default" data-wizard-next>Continue</button>
+                                        <button type="submit" class="btn-default" data-wizard-submit hidden>Send Enquiry</button>
+                                        <div id="msgSubmit" class="h3 hidden"></div>
                                     </div>
                                 </div>
                             </form>
@@ -336,6 +413,8 @@
     <script src="js/wow.min.js" defer></script>
     <!-- Main Custom js file -->
     <script src="js/function.js"></script>
+    <!-- Contact inquiry wizard -->
+    <script src="js/contact-wizard.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
