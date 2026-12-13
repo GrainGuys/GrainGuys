@@ -17,6 +17,7 @@ Static, multi-page marketing site (HTML/CSS/JS) for services, projects, testimon
 - **Home, About, Services** (8 detail pages), **Projects** (18 detail pages), Testimonials, FAQs, Contact, 404
 - Responsive nav (SlickNav), Swiper carousels on home/about, GSAP/WOW motion (respects `prefers-reduced-motion`)
 - Contact + quote forms via **Web3Forms** (see [`todo.md`](todo.md))
+- Multi-step **appointment request** wizard (`booking.html` + `js/booking.js`) — preferred date/time, soft West Midlands postcode check, unique booking reference; submits via Web3Forms as a **Pending** request (not live calendar availability)
 - SEO: unique meta, canonicals, Open Graph, `robots.txt`, `sitemap.xml`, JSON-LD
 - Performance: WebP images, self-hosted Inter, deferred non-critical JS/CSS
 
@@ -44,10 +45,10 @@ GrainGuys/
 ├── about.html
 ├── services.html / service-*.html
 ├── projects.html / project-*.html
-├── testimonials.html, faqs.html, contact.html, 404.html
+├── testimonials.html, faqs.html, contact.html, booking.html, 404.html
 ├── robots.txt, sitemap.xml
 ├── css/                       # Bootstrap, custom.css, plugins
-├── js/                        # function.js + plugins
+├── js/                        # function.js, booking.js + plugins
 ├── fonts/                     # Inter WOFF2
 ├── images/                    # Logos, photos (JPG/PNG + WebP)
 ├── todo.md                    # Forms key + deploy checklist
@@ -70,7 +71,7 @@ Open [http://localhost:8000](http://localhost:8000).
 
 ### Forms
 
-1. Create a free key at [web3forms.com](https://web3forms.com) for `info@grainguys.com`
+1. Create a free key at [web3forms.com](https://web3forms.com) for `info@grainguys.co.uk`
 2. In `js/function.js` set:
    ```js
    var WEB3FORMS_ACCESS_KEY = "your-key-here";
@@ -87,7 +88,7 @@ Details: [`todo.md`](todo.md).
 
 **Cloudflare:** domain DNS is on Cloudflare; optional Pages cutover is documented in `todo.md`. `.assetsignore` excludes non-public files for Workers/Pages static assets.
 
-NAP for schema/footer: Birmingham / West Midlands / B42 · `07709 034572` · `info@grainguys.com`
+NAP for schema/footer: Birmingham / West Midlands / B42 · `07709 034572` · `info@grainguys.co.uk`
 
 ---
 

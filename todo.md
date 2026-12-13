@@ -28,12 +28,14 @@ Forms use the free [Web3Forms](https://web3forms.com) API from the browser. No P
 
 - `#contactForm` on `contact.html` → `https://api.web3forms.com/submit`
 - `#requestquoteForm` on `index.html` and `about.html` → same endpoint
-- Honeypot `botcheck` on both form types
-- `js/function.js` posts with `fetch`, disables the button while sending, toasts success/error, resets only on success
+- `#bookingForm` on `booking.html` → same endpoint via `js/booking.js` (appointment **request**, status Pending, unique `GG-…` reference)
+- Honeypot `botcheck` on form types
+- `js/function.js` posts with `fetch`, disables the button while sending, toasts success/error, resets only on success; exposes key for booking wizard
+- Optional: enable Web3Forms **auto-response** so customers get an acknowledgement email (include booking reference from the subject line)
 
 ### You still need to
 
-1. Create a free access key at [web3forms.com](https://web3forms.com) for `info@grainguys.com`
+1. Create a free access key at [web3forms.com](https://web3forms.com) for `info@grainguys.co.uk`
 2. In `js/function.js`, replace:
    ```js
    var WEB3FORMS_ACCESS_KEY = "REPLACE_WITH_YOUR_ACCESS_KEY";
@@ -86,6 +88,8 @@ Hide the form key server-side later with a Pages Function + Resend (or similar).
 - [ ] Paste `WEB3FORMS_ACCESS_KEY` in `js/function.js`
 - [ ] Test contact form on production
 - [ ] Test quote form on home / about
+- [ ] Test appointment request wizard on `booking.html` (all steps + confirmation)
+- [ ] Optional: turn on Web3Forms auto-response for customer acknowledgement
 - [ ] Phone / email footer links verified
 - [ ] (Optional) Point `grainguys.co.uk` at Cloudflare Pages
 

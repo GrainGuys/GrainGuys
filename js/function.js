@@ -4,9 +4,11 @@
   var $window = $(window);
   var $body = $("body");
 
-  // Web3Forms — paste free access key from https://web3forms.com (registered to info@grainguys.com)
-  var WEB3FORMS_ACCESS_KEY = "REPLACE_WITH_YOUR_ACCESS_KEY";
+  // Web3Forms — paste free access key from https://web3forms.com (registered to info@grainguys.co.uk)
+  var WEB3FORMS_ACCESS_KEY = "822a6311-8560-4b44-b90f-056e1ab2efd1";
   var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  // Shared with booking.js (appointment request wizard)
+  window.__GG_WEB3FORMS_ACCESS_KEY__ = WEB3FORMS_ACCESS_KEY;
   var prefersReducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -580,6 +582,8 @@
 
     toast.show();
   }
+
+  window.grainguysShowFormToast = showFormToast;
 
   function web3formsConfigured() {
     return (
