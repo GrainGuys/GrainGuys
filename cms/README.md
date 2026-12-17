@@ -53,7 +53,7 @@ python3 scripts/render-blog-from-json.py
 
 4. Commit the regenerated `blog.html` / `blog/*.html` and deploy as usual.
 
-Until a real `projectId` is set, the live site keeps using the current static blog markup (`cms-blog.js` no-ops).
+Project id `qp0bjeg6` is configured. After Studio edits, run the sync scripts above so Cloudflare still serves static HTML for SEO.
 
 ## Security notes
 
