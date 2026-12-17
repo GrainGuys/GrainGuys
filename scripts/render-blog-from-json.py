@@ -171,6 +171,7 @@ def render_article(article: dict, by_slug: dict) -> str:
     <link rel="shortcut icon" type="image/x-icon" href="../images/favicon.png">
     <link rel="preload" as="font" href="../fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="../fonts/inter-latin-700-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/fonts.css">
     <link href="../css/bootstrap.min.css" rel="stylesheet" media="screen">
     <link href="../css/slicknav.min.css" rel="stylesheet">
     <link href="../css/all.min.css" rel="stylesheet" media="screen">

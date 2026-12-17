@@ -366,6 +366,7 @@ def head_block(
     <link rel="shortcut icon" type="image/x-icon" href="{prefix}images/favicon.png">
     <link rel="preload" as="font" href="{prefix}fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="{prefix}fonts/inter-latin-700-normal.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{prefix}css/fonts.css">
     <link href="{prefix}css/bootstrap.min.css" rel="stylesheet" media="screen">
     <link href="{prefix}css/slicknav.min.css" rel="stylesheet">
     <link href="{prefix}css/all.min.css" rel="stylesheet" media="screen">
