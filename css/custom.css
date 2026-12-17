@@ -9155,10 +9155,10 @@ body.project-photo-viewer-open {
 	display: none;
 }
 
-/* Book nav item is redundant next to the header CTA on wide desktops */
+/* Book nav item is redundant next to the header CTA on wide desktops
+   (covers root + nested paths like ../booking.html on blog posts). */
 @media (min-width: 1200px) {
-	.main-menu .navbar-nav > .nav-item:has(> a[href="booking.html"]),
-	.main-menu .navbar-nav > .nav-item:has(> a[href^="booking.html#"]) {
+	.main-menu .navbar-nav > .nav-item:has(> a[href*="booking.html"]) {
 		display: none;
 	}
 }
@@ -9516,4 +9516,56 @@ body.service-template-bespoke .service-hero-content {
 		transform: none;
 	}
 }
+
+/* Live-site review fixes */
+.project-single-heading {
+	margin: 0 0 22px;
+}
+
+.project-single-heading h1 {
+	margin: 0;
+}
+
+.project-detail-content a {
+	color: var(--accent-color);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.project-detail-content a:hover,
+.project-detail-content a:focus-visible {
+	color: var(--primary-color);
+	text-decoration: underline;
+}
+
+@media (max-width: 991.98px) {
+	.page-faqs > .container > .row {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.page-faqs > .container > .row > .col-lg-8 {
+		order: 1;
+	}
+
+	.page-faqs > .container > .row > .col-lg-4 {
+		order: 2;
+		margin-top: 28px;
+	}
+
+	.page-project-single > .container > .row {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.page-project-single > .container > .row > .col-lg-8 {
+		order: 1;
+	}
+
+	.page-project-single > .container > .row > .col-lg-4 {
+		order: 2;
+		margin-top: 28px;
+	}
+}
+
 

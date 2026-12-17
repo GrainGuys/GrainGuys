@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import html
+from urllib.parse import quote
 import json
 import re
 from pathlib import Path
@@ -112,7 +113,7 @@ def service_line(article: dict) -> str:
 def tags_html(article: dict) -> str:
     cat = (article.get("category") or "general").lower()
     links = " ".join(
-        f'<a href="../blog.html?category={esc(cat)}">{esc(tag)}</a>'
+        f'<a href="../blog.html?category={quote(cat)}">{esc(tag)}</a>'
         for tag in article.get("tags") or []
     )
     if not links:
@@ -214,7 +215,7 @@ def render_article(article: dict, by_slug: dict) -> str:
                 <div class="container">
                     <a class="navbar-brand" href="../index.html">
                         <picture>
-                            <source type="image/webp" srcset="../images/logo.webp">
+                            <source type="image/webp" srcset="../images/logo-on-dark.webp">
                             <img src="../images/logo.png" alt="GrainGuys logo" width="320" height="108" style="max-width:100%;height:auto">
                         </picture>
                     </a>
@@ -295,7 +296,7 @@ def render_article(article: dict, by_slug: dict) -> str:
                             <p>Ready for help with this kind of job in Birmingham or the West Midlands? Contact GrainGuys today.</p>
                             <a href="../contact.html" class="btn-default btn-highlighted">Get a free quote</a>
                             <a href="tel:07709034572" class="btn-default">Call 07709 034572</a>
-                            <a href="mailto:info@grainguys.com" class="btn-default">Email us</a>
+                            <a href="mailto:info@grainguys.co.uk" class="btn-default">Email us</a>
                         </div>
 {related_html(article, by_slug)}                    </div>
                 </div>
@@ -310,7 +311,7 @@ def render_article(article: dict, by_slug: dict) -> str:
                     <div class="about-footer">
                         <div class="footer-logo">
                             <picture>
-                                <source type="image/webp" srcset="../images/logo.webp">
+                                <source type="image/webp" srcset="../images/logo-on-dark.webp">
                                 <img src="../images/logo.png" alt="GrainGuys logo" loading="lazy" decoding="async" width="320" height="108" style="max-width:100%;height:auto">
                             </picture>
                         </div>
@@ -337,7 +338,7 @@ def render_article(article: dict, by_slug: dict) -> str:
                         <h3>Contact Us</h3>
                         <div class="footer-contact-item">
                             <div class="icon-box"><img src="../images/icon-mail.svg" alt="" loading="lazy" decoding="async"></div>
-                            <div class="footer-contact-content"><p><a href="mailto:info@grainguys.com">info@grainguys.com</a></p></div>
+                            <div class="footer-contact-content"><p><a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a></p></div>
                         </div>
                         <div class="footer-contact-item">
                             <div class="icon-box"><img src="../images/icon-phone.svg" alt="" loading="lazy" decoding="async"></div>

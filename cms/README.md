@@ -36,9 +36,12 @@ npm run dev            # http://localhost:3333
 4. In Sanity Manage → API → CORS origins, allow:
    - `http://localhost:3333`
    - `https://grainguys.co.uk`
+   - `https://www.grainguys.co.uk` (if used)
    - your Studio deploy host (if using `npm run deploy`)
 
 5. Keep the dataset **public read** for the blog CDN queries (default for public content), or add a read token later if you lock the dataset down.
+
+6. Optional live blog overlay: after CORS is set and posts exist in Sanity, set `liveOverlay: true` in `js/cms-config.js`. It stays `false` by default so the static HTML is authoritative and browsers do not hit CORS errors.
 
 ## Everyday workflow
 
