@@ -1,9 +1,9 @@
-const { defineConfig } = require("sanity");
-const { structureTool } = require("sanity/structure");
-const { visionTool } = require("@sanity/vision");
-const { schemaTypes } = require("./schemaTypes");
+import { defineConfig } from "sanity";
+import { structureTool } from "sanity/structure";
+import { visionTool } from "@sanity/vision";
+import { schemaTypes } from "./schemaTypes/index.js";
 
-module.exports = defineConfig({
+export default defineConfig({
   name: "grainguys",
   title: "GrainGuys Admin",
   projectId: "qp0bjeg6",

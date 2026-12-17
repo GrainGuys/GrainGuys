@@ -1,4 +1,4 @@
-const blogPost = {
+export const blogPost = {
   name: "blogPost",
   title: "Blog post",
   type: "document",
@@ -179,5 +179,3 @@ const blogPost = {
     },
   ],
 };
-
-module.exports = { blogPost };

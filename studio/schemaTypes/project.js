@@ -1,5 +1,5 @@
 /** Future-facing schema — not yet wired into the public site build (blog MVP first). */
-const project = {
+export const project = {
   name: "project",
   title: "Project",
   type: "document",
@@ -38,5 +38,3 @@ const project = {
     },
   ],
 };
-
-module.exports = { project };

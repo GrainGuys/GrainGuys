@@ -1,6 +1,4 @@
-const { blogPost } = require("./blogPost");
-const { project } = require("./project");
+import { blogPost } from "./blogPost.js";
+import { project } from "./project.js";
 
-module.exports = {
-  schemaTypes: [blogPost, project],
-};
+export const schemaTypes = [blogPost, project];
