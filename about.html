@@ -47,7 +47,8 @@
 </head>
 
 <body class="inner-page">
-    <!-- Preloader Start -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- Preloader Start -->
     <div class="preloader" aria-hidden="true">
         <div class="loading-container">
             <div class="loading"></div>
@@ -91,7 +92,7 @@
                         <div class="nav-menu-wrapper">
                             <ul class="navbar-nav ms-auto" id="menu">
                                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                                <li class="nav-item"><a class="nav-link" href="about.html" aria-current="page">About Us</a></li>
                                 <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
                                 <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
                                 <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
@@ -107,6 +108,9 @@
                         <!-- Header Btn End -->
                     </div>
                     <!-- Main Menu End -->
+                                        <div class="header-cta-mobile">
+                        <a href="booking.html" class="btn-default btn-highlighted">Book</a>
+                    </div>
                     <div class="navbar-toggle"></div>
                 </div>
             </nav>
@@ -114,6 +118,7 @@
         </div>
     </header>
     <!-- Header End -->
+    <main id="main-content">
     <!-- About Us Section Start -->
     <div class="about-us page-about-us">
         <div class="container">
@@ -144,7 +149,7 @@
                         <div class="about-counter-box">
                             <!-- About Counter Item Start -->
                             <div class="about-counter-item">
-                                <h2>%<span class="counter">97</span></h2>
+                                <h2><span class="counter">97</span>%</h2>
                                 <p>Our customer satisfaction rate is remarkably high</p>
                             </div>
                             <!-- About Counter Item End -->
@@ -158,7 +163,7 @@
                         <!-- About Counter Box End -->
                         <!-- About Us Button Start -->
                         <div class="about-us-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a href="about.html" class="btn-default">Learn More About Us</a>
+                            <a href="booking.html" class="btn-default">Book an Appointment</a>
                         </div>
                         <!-- About Us Button End -->
                     </div>
@@ -429,40 +434,46 @@
                         <!-- Why Choose Content End -->
                         <!-- Request Quote Form Start -->
                         <div class="request-quote-form-box wow fadeInUp" data-wow-delay="0.4s">
-                            <h3>Contact Form</h3>
+                            <h3>Request a free quote</h3>
                             <!-- Request Quote Form Start -->
                             <div class="request-quote-form">
                                 <form id="requestquoteForm" action="https://api.web3forms.com/submit" method="POST" data-toggle="validator">
                                     <input type="checkbox" name="botcheck" class="d-none" tabindex="-1" autocomplete="off">
                                     <div class="row">
                                         <div class="form-group col-md-6 mb-4">
+                                            <label class="visually-hidden-label" for="quote-name">Name</label>
                                             <input type="text" name="name" class="form-control" id="quote-name"
                                                 placeholder="Name" required data-error="Name is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
+                                            <label class="visually-hidden-label" for="quote-email">Email</label>
                                             <input type="email" name="email" class="form-control" id="quote-email"
                                                 placeholder="Email" required
                                                 data-error="Please enter a valid email">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
+                                            <label class="visually-hidden-label" for="quote-phone">Phone</label>
                                             <input type="text" name="phone" class="form-control" id="quote-phone"
                                                 placeholder="Phone" required
                                                 data-error="Phone number is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
+                                            <label class="visually-hidden-label" for="preferred-date">Preferred date</label>
                                             <input type="date" name="date" id="preferred-date" class="form-control"
-                                                required data-error="Preferred date is required" aria-label="Preferred date">
+                                                required data-error="Preferred date is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
+                                            <label class="visually-hidden-label" for="project-location">Project location</label>
                                             <input type="text" name="location" class="form-control" id="project-location"
                                                 placeholder="Project Location" required data-error="Project location is required">
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-6 mb-4">
+                                            <label class="visually-hidden-label" for="urgency">Project urgency</label>
                                             <select name="urgency" class="form-control form-select" id="urgency"
                                                 required data-error="Please select urgency">
                                                 <option value="" disabled selected>Project Urgency</option>
@@ -473,6 +484,7 @@
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-12 mb-4">
+                                            <label class="visually-hidden-label" for="services">Service type</label>
                                             <select name="services" class="form-control form-select" id="services"
                                                 required data-error="Service type is required">
                                                 <option value="" disabled selected>Service Type</option>
@@ -488,6 +500,7 @@
                                             <div class="help-block with-errors"></div>
                                         </div>
                                         <div class="form-group col-md-12 mb-4">
+                                            <label class="visually-hidden-label" for="quote-message">Message</label>
                                             <textarea name="message" class="form-control" id="quote-message" rows="3"
                                                 placeholder="Tell us about the job (optional)"></textarea>
                                             <div class="help-block with-errors"></div>
@@ -1609,6 +1622,7 @@
         </div>
     </div>
     <!-- Our Testimonials Section End -->
+    </main>
     <!-- Footer Main Start -->
     <footer class="main-footer">
         <div class="container">
