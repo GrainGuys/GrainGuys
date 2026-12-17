@@ -450,7 +450,7 @@
             '<button type="button" class="project-photo-viewer-nav project-photo-viewer-prev" aria-label="Previous photo">&#10094;</button>' +
             '<button type="button" class="project-photo-viewer-nav project-photo-viewer-next" aria-label="Next photo">&#10095;</button>' +
             '<figure class="project-photo-viewer-figure">' +
-              '<img class="project-photo-viewer-image" src="" alt="">' +
+              '<img class="project-photo-viewer-image" alt="">' +
               '<figcaption class="project-photo-viewer-caption"></figcaption>' +
             '</figure>' +
             '<p class="project-photo-viewer-counter" aria-live="polite"></p>' +
@@ -491,7 +491,7 @@
     function closeViewer() {
       $viewer.attr({ hidden: "hidden", "aria-hidden": "true" });
       $("body").removeClass("project-photo-viewer-open");
-      $image.attr("src", "");
+      $image.removeAttr("src").attr("alt", "");
       if (lastFocus) {
         $(lastFocus).trigger("focus");
       }

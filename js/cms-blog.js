@@ -12,7 +12,8 @@
     return (
       cfg.provider === "sanity" &&
       cfg.projectId &&
-      cfg.projectId !== PLACEHOLDER
+      cfg.projectId !== PLACEHOLDER &&
+      cfg.liveOverlay === true
     );
   }
 

@@ -33,6 +33,6 @@ python3 scripts/render-blog-from-json.py
 
 ## Brand / content rules (unchanged)
 
-- Phone `07709 034572`, email `info@grainguys.com`
+- Phone `07709 034572`, email `info@grainguys.co.uk`
 - Service area: Birmingham / West Midlands / surrounding areas / B42 only
 - Do not invent NAP or ratings

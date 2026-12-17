@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from urllib.parse import quote
 import re
 from pathlib import Path
 
@@ -78,7 +79,7 @@ ARTICLES = [
 <h2 id="when-to-call">When to call GrainGuys</h2>
 <p>If you want straightforward advice and a clear next step, get in touch. Describe the job, share photos if you can, and we will confirm whether we are the right fit.</p>
 <blockquote>
-<p>Call or text <a href="tel:07709034572">07709 034572</a>, email <a href="mailto:info@grainguys.com">info@grainguys.com</a>, or use the contact form for a free quote.</p>
+<p>Call or text <a href="tel:07709034572">07709 034572</a>, email <a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a>, or use the contact form for a free quote.</p>
 </blockquote>
 <p>Ready to book? <a href="../contact.html">Get a free quote</a> and tell us what you need doing in Birmingham or the wider West Midlands.</p>
 """,
@@ -145,7 +146,7 @@ ARTICLES = [
 
 <h2 id="next-step">Book painting in Birmingham</h2>
 <p>Share room photos, approximate sizes and whether woodwork is included. We will come back with a clear free quote.</p>
-<p><a href="../contact.html">Get a free quote</a> · Call <a href="tel:07709034572">07709 034572</a> · <a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
+<p><a href="../contact.html">Get a free quote</a> · Call <a href="tel:07709034572">07709 034572</a> · <a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a></p>
 """,
     },
     {
@@ -200,7 +201,7 @@ ARTICLES = [
 
 <h2 id="book-assembly">Book assembly in the West Midlands</h2>
 <p>Tell us the brand/range if you know it, how many units, which floor, and whether wall fixing is required. Free quotes are available.</p>
-<p><a href="../contact.html">Get a free quote</a> · <a href="tel:07709034572">07709 034572</a> · <a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
+<p><a href="../contact.html">Get a free quote</a> · <a href="tel:07709034572">07709 034572</a> · <a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a></p>
 """,
     },
     {
@@ -256,7 +257,7 @@ ARTICLES = [
 
 <h2 id="examples">Recent kitchen projects</h2>
 <p>Browse real finishes: <a href="../project-kitchen-fitting.html">kitchen fitting &amp; worktop install</a>, <a href="../project-cream-shaker-kitchen-fitting.html">cream shaker kitchen</a>, and <a href="../project-white-kitchen-refit.html">white kitchen refit</a>.</p>
-<p>When you are ready, <a href="../contact.html">get a free quote</a> — call <a href="tel:07709034572">07709 034572</a> or email <a href="mailto:info@grainguys.com">info@grainguys.com</a>.</p>
+<p>When you are ready, <a href="../contact.html">get a free quote</a> — call <a href="tel:07709034572">07709 034572</a> or email <a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a>.</p>
 """,
     },
     {
@@ -312,7 +313,7 @@ ARTICLES = [
 
 <h2 id="commission">Commission custom woodwork</h2>
 <p>Share rough measurements and inspiration images. We will advise on what is practical and provide a free quote for work across Birmingham, the West Midlands and surrounding areas.</p>
-<p><a href="../contact.html">Get a free quote</a> · <a href="tel:07709034572">07709 034572</a> · <a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
+<p><a href="../contact.html">Get a free quote</a> · <a href="tel:07709034572">07709 034572</a> · <a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a></p>
 """,
     },
 ]
@@ -414,8 +415,8 @@ def header_nav(prefix: str) -> str:
                     <!-- Logo Start -->
                     <a class="navbar-brand" href="{prefix}index.html">
                         <picture>
-                                <source type="image/webp" srcset="{prefix}images/logo.webp">
-                                <img src="{prefix}images/logo.png" alt="GrainGuys logo" width="320" height="108" style="max-width:100%;height:auto">
+                                <source type="image/webp" srcset="{prefix}images/logo-on-dark.webp">
+                                <img src="{prefix}images/logo-on-dark.png" alt="GrainGuys logo" width="320" height="108" style="max-width:100%;height:auto">
                             </picture>
                     </a>
                     <!-- Logo End -->
@@ -456,8 +457,8 @@ def footer_block(prefix: str) -> str:
                     <div class="about-footer">
                         <div class="footer-logo">
                             <picture>
-                                <source type="image/webp" srcset="{prefix}images/logo.webp">
-                                <img src="{prefix}images/logo.png" alt="" loading="lazy" decoding="async" width="320" height="108" style="max-width:100%;height:auto">
+                                <source type="image/webp" srcset="{prefix}images/logo-on-dark.webp">
+                                <img src="{prefix}images/logo-on-dark.png" alt="" loading="lazy" decoding="async" width="320" height="108" style="max-width:100%;height:auto">
                             </picture>
                         </div>
                         <div class="about-footer-content">
@@ -486,7 +487,7 @@ def footer_block(prefix: str) -> str:
                                 <img src="{prefix}images/icon-mail.svg" alt="" loading="lazy" decoding="async">
                             </div>
                             <div class="footer-contact-content">
-                                <p><a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
+                                <p><a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a></p>
                             </div>
                         </div>
                         <div class="footer-contact-item">
@@ -503,7 +504,7 @@ def footer_block(prefix: str) -> str:
                     <div class="footer-links footer-newsletter-form">
                         <h3>Stay Connected</h3>
                         <p>Call or email for a free quote — we reply as soon as we can.</p>
-                        <p class="footer-stay-connected-links"><a href="tel:07709034572">07709 034572</a><br><a href="mailto:info@grainguys.com">info@grainguys.com</a></p>
+                        <p class="footer-stay-connected-links"><a href="tel:07709034572">07709 034572</a><br><a href="mailto:info@grainguys.co.uk">info@grainguys.co.uk</a></p>
                     </div>
                 </div>
                 <div class="col-lg-12">
@@ -786,7 +787,7 @@ def build_article(article: dict) -> str:
         )
 
     tags_html = " ".join(
-        f'<a href="{prefix}blog.html?category={esc(article["category"].lower())}">{esc(tag)}</a>'
+        f'<a href="{prefix}blog.html?category={quote(article["category"].lower())}">{esc(tag)}</a>'
         for tag in article["tags"]
     )
     service_name, service_href = article["service"]
@@ -872,7 +873,7 @@ def build_article(article: dict) -> str:
                             <p>Ready for help with this kind of job in Birmingham or the West Midlands? Contact GrainGuys today.</p>
                             <a href="{prefix}contact.html" class="btn-default btn-highlighted">Get a free quote</a>
                             <a href="tel:07709034572" class="btn-default">Call 07709 034572</a>
-                            <a href="mailto:info@grainguys.com" class="btn-default">Email us</a>
+                            <a href="mailto:info@grainguys.co.uk" class="btn-default">Email us</a>
                         </div>
                         <div class="post-related">
                             <div class="section-title">
