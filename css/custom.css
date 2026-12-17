@@ -263,6 +263,21 @@ body {
 	display: inline-flex;
 	visibility: hidden;
 	overflow: hidden;
+	/* If GSAP/ScrollTrigger never reveals (hung load / hard reload), show anyway */
+	animation: gg-reveal-safety 0s linear 2.25s forwards;
+}
+
+@keyframes gg-reveal-safety {
+	to {
+		visibility: visible;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		visibility: visible;
+		animation: none;
+	}
 }
 
 .reveal img {
@@ -431,11 +446,21 @@ body {
 	opacity: 1;
 	visibility: visible;
 	transition: opacity 0.35s ease, visibility 0.35s ease;
+	/* Hard-reload safety: hide even if JS never runs / load event hangs */
+	animation: gg-preloader-auto-hide 0.35s ease 1.1s forwards;
 }
 
 .preloader.preloader--done {
 	opacity: 0;
 	visibility: hidden;
+	animation: none;
+}
+
+@keyframes gg-preloader-auto-hide {
+	to {
+		opacity: 0;
+		visibility: hidden;
+	}
 }
 
 .loading-container,
