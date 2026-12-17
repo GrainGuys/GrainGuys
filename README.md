@@ -18,6 +18,7 @@ Static, multi-page marketing site (HTML/CSS/JS) for services, projects, testimon
 - Responsive nav (SlickNav), Swiper carousels on home/about, GSAP/WOW motion (respects `prefers-reduced-motion`)
 - Contact + quote forms via **Web3Forms** (see [`todo.md`](todo.md))
 - Multi-step **appointment request** wizard (`booking.html` + `js/booking.js`) — preferred date/time, soft West Midlands postcode check, unique booking reference; submits via Web3Forms as a **Pending** request (not live calendar availability)
+- **Admin CMS (Sanity)** for blog add/edit/remove — see [`cms/README.md`](cms/README.md) and [`docs/admin-cms.md`](docs/admin-cms.md) (requires Sanity project id)
 - SEO: unique meta, canonicals, Open Graph, `robots.txt`, `sitemap.xml`, JSON-LD
 - Performance: WebP images, self-hosted Inter, deferred non-critical JS/CSS
 

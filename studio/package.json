@@ -1,0 +1,23 @@
+{
+  "name": "grainguys-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "GrainGuys Sanity Studio — content admin for blog (and future pages)",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "import:seed": "sanity dataset import ../cms/seed/blog-posts.ndjson production --replace"
+  },
+  "dependencies": {
+    "@sanity/vision": "^3.72.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.72.1",
+    "styled-components": "^6.1.13"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

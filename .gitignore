@@ -23,9 +23,16 @@ desktop.ini
 !.dev.vars.example
 !.env.example
 
-# Node (one-off perf tooling)
+# Node
 node_modules/
-package.json
-package-lock.json
+/package.json
+/package-lock.json
 _perf_*.js
 _seo_*.js
+
+# Sanity / CMS local
+studio/.sanity/
+studio/dist/
+cms/generated/
+.dev.vars
+*.local.json
