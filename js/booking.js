@@ -11,6 +11,9 @@
       ? window.GRAINGUYS_WEB3FORMS_KEY
       : null;
   var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  var prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Soft service-area outward codes (Birmingham / West Midlands / surrounding)
   var SERVICE_AREA_PREFIXES = [
@@ -246,12 +249,18 @@
       renderSummary();
     }
 
+    // Avoid jumping the page on first paint; only scroll when the user changes steps.
+    if (!setStep._initialized) {
+      setStep._initialized = true;
+      return;
+    }
     var $active = $wizard.find(".booking-step.is-active");
-    if ($active.length && $active[0].scrollIntoView) {
+    if ($active.length && $wizard.length && $wizard.offset()) {
+      var top = Math.max(0, Math.floor($wizard.offset().top - 96));
       try {
-        $active[0].scrollIntoView({ behavior: "smooth", block: "start" });
+        window.scrollTo({ top: top, behavior: prefersReducedMotion ? "auto" : "smooth" });
       } catch (e) {
-        window.scrollTo(0, $wizard.offset().top - 80);
+        window.scrollTo(0, top);
       }
     }
   }

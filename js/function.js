@@ -29,10 +29,23 @@
 
   /* Slick Menu JS */
   $("#menu").slicknav({
-    label: "Menu",
+    label: "",
     prependTo: ".responsive-menu",
   });
-  $(".slicknav_btn").attr("aria-label", "Open menu");
+  $(".slicknav_menutxt").attr("aria-hidden", "true");
+  var $slickBtn = $(".slicknav_btn");
+  $slickBtn.attr({
+    "aria-label": "Open menu",
+    "aria-expanded": "false",
+    "aria-controls": "menu",
+  });
+  $slickBtn.on("click", function () {
+    var isOpen = $(this).hasClass("slicknav_open");
+    $(this).attr({
+      "aria-expanded": isOpen ? "true" : "false",
+      "aria-label": isOpen ? "Close menu" : "Open menu",
+    });
+  });
 
   if ($("a[href='#top']").length) {
     $(document).on("click", "a[href='#top']", function () {
