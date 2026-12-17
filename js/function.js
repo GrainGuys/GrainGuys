@@ -242,12 +242,47 @@
     $(".counter").counterUp({ delay: 6, time: 3000 });
   }
 
+  function forceShowMotionContent() {
+    document.querySelectorAll(".reveal").forEach(function (el) {
+      el.style.visibility = "visible";
+      el.style.opacity = "1";
+    });
+    document
+      .querySelectorAll(
+        ".text-anime-style-1, .text-anime-style-2, .text-anime-style-3, .wow"
+      )
+      .forEach(function (el) {
+        el.style.visibility = "visible";
+        el.style.opacity = "1";
+        el.querySelectorAll("div, span").forEach(function (child) {
+          child.style.visibility = "visible";
+          child.style.opacity = "1";
+          child.style.transform = "none";
+        });
+      });
+  }
+
+  function refreshScrollTriggers() {
+    if (typeof ScrollTrigger !== "undefined" && ScrollTrigger.refresh) {
+      try {
+        ScrollTrigger.refresh();
+      } catch (e) {
+        /* ignore */
+      }
+    }
+  }
+
   function initHeavyMotion() {
     if (prefersReducedMotion) {
+      forceShowMotionContent();
+      return;
+    }
+    if (typeof gsap === "undefined") {
+      forceShowMotionContent();
       return;
     }
     /* Image Reveal Animation */
-    if ($(".reveal").length && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+    if ($(".reveal").length && typeof ScrollTrigger !== "undefined") {
       gsap.registerPlugin(ScrollTrigger);
       let revealContainers = document.querySelectorAll(".reveal");
       revealContainers.forEach((container) => {
@@ -274,6 +309,10 @@
           delay: -1,
           ease: "power2.out",
         });
+      });
+    } else {
+      document.querySelectorAll(".reveal").forEach(function (el) {
+        el.style.visibility = "visible";
       });
     }
 
@@ -364,10 +403,24 @@
   }
 
   if ("requestIdleCallback" in window) {
-    requestIdleCallback(initHeavyMotion, { timeout: 2000 });
+    requestIdleCallback(initHeavyMotion, { timeout: 1200 });
   } else {
     $window.on("load", initHeavyMotion);
   }
+  $window.on("load", function () {
+    refreshScrollTriggers();
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      refreshScrollTriggers();
+    });
+  }
+  // Hard-reload / hung-asset safety net: never leave hero/content invisible
+  setTimeout(forceShowMotionContent, 3200);
+  window.addEventListener("pageshow", function () {
+    hidePreloader();
+    refreshScrollTriggers();
+  });
 
   /* Zoom Gallery screenshot */
   if (typeof $.fn.magnificPopup !== "undefined" && $(".gallery-items").length) {
@@ -724,14 +777,17 @@
   /* Animated Wow Js — wait for deferred wow.min.js */
   function initWow() {
     if (prefersReducedMotion) {
+      forceShowMotionContent();
       return;
     }
     if (typeof WOW !== "undefined") {
       new WOW().init();
+    } else {
+      forceShowMotionContent();
     }
   }
   if ("requestIdleCallback" in window) {
-    requestIdleCallback(initWow, { timeout: 2500 });
+    requestIdleCallback(initWow, { timeout: 1500 });
   } else {
     $window.on("load", initWow);
   }
