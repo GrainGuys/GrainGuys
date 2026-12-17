@@ -1,0 +1,5 @@
+# Workers Static Assets custom headers.
+# `no-transform` stops Cloudflare from rewriting HTML (Web Analytics beacon injection).
+# See docs/cloudflare-web-analytics.md
+/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
