@@ -647,26 +647,30 @@ header.main-header .header-sticky.active {
 .main-menu .nav-menu-wrapper {
 	flex: 1;
 	text-align: center;
-	margin: 0 20px;
+	margin: 0 12px;
+	min-width: 0;
 }
 
 .main-menu .nav-menu-wrapper>ul {
 	align-items: center;
 	display: inline-flex;
+	flex-wrap: nowrap;
 }
 
 .main-menu ul li {
 	margin: 0;
 	position: relative;
+	flex-shrink: 0;
 }
 
 .main-menu ul li a {
-	font-size: 16px;
+	font-size: 15px;
 	font-weight: 400;
 	line-height: 1.2em;
-	padding: 14px 20px !important;
+	padding: 12px 11px !important;
 	color: var(--white-color);
 	text-transform: capitalize;
+	white-space: nowrap;
 	transition: all 0.3s ease-in-out;
 }
 
@@ -9105,10 +9109,99 @@ body.project-photo-viewer-open {
 	filter: drop-shadow(0 0 0.6px rgba(255, 255, 255, 0.85));
 }
 
+.main-menu.navbar-collapse {
+	flex-wrap: nowrap;
+	align-items: center;
+	min-width: 0;
+}
+
+.header-btn {
+	flex-shrink: 0;
+}
+
 .header-btn .btn-default {
-	padding: 14px 42px 14px 16px;
-	font-size: 15px;
+	padding: 13px 48px 13px 16px;
+	font-size: 14px;
+	line-height: 1.2;
 	white-space: nowrap;
+}
+
+.header-btn .btn-default::after {
+	width: 20px;
+	height: 20px;
+	transform: translate(-16px, -50%) scaleX(-1);
+}
+
+.header-btn .btn-default:hover::after {
+	transform: translate(-13px, -50%) scaleX(-1);
+}
+
+.header-cta-mobile {
+	display: none;
+	align-items: center;
+	margin-left: auto;
+	margin-right: 10px;
+	flex-shrink: 0;
+}
+
+.header-cta-mobile .btn-default {
+	padding: 11px 14px;
+	font-size: 14px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.header-cta-mobile .btn-default::after {
+	display: none;
+}
+
+/* Book nav item is redundant next to the header CTA on wide desktops */
+@media (min-width: 1200px) {
+	.main-menu .navbar-nav > .nav-item:has(> a[href="booking.html"]),
+	.main-menu .navbar-nav > .nav-item:has(> a[href^="booking.html#"]) {
+		display: none;
+	}
+}
+
+/* Switch to compact header earlier — full desktop nav + CTA does not fit below XL */
+@media (max-width: 1199.98px) {
+	.navbar-expand-lg .navbar-collapse.main-menu {
+		display: none !important;
+	}
+
+	.responsive-menu,
+	.navbar-toggle {
+		display: block;
+	}
+
+	.header-btn {
+		display: none;
+	}
+
+	.header-cta-mobile {
+		display: inline-flex;
+	}
+
+	.navbar .container {
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.navbar-brand {
+		max-width: calc(100% - 140px);
+		margin-right: 0;
+	}
+
+	.navbar-brand img {
+		height: 42px;
+		max-height: 42px;
+		width: auto;
+	}
+
+	.navbar-toggle {
+		flex-shrink: 0;
+	}
 }
 
 .booking-nav__back.btn-default {
@@ -9133,10 +9226,6 @@ body.project-photo-viewer-open {
 .main-menu ul li a.nav-link.active,
 .main-menu .navbar-nav .nav-link.active {
 	color: var(--accent-color) !important;
-}
-
-.header-cta-mobile {
-	display: none;
 }
 
 .request-quote-form .form-control,
@@ -9327,44 +9416,6 @@ body.service-template-bespoke .service-hero-content {
 }
 
 @media (max-width: 991px) {
-	.header-cta-mobile {
-		display: inline-flex;
-		align-items: center;
-		margin-left: auto;
-		margin-right: 10px;
-		flex-shrink: 0;
-	}
-
-	.header-cta-mobile .btn-default {
-		padding: 11px 14px;
-		font-size: 14px;
-		line-height: 1.2;
-		white-space: nowrap;
-	}
-
-	.header-cta-mobile .btn-default::after {
-		display: none;
-	}
-
-	.navbar .container {
-		flex-wrap: nowrap;
-		align-items: center;
-		gap: 8px;
-	}
-
-	.navbar-brand {
-		max-width: calc(100% - 140px);
-		margin-right: 0;
-	}
-
-	.navbar-brand img {
-		max-height: 42px;
-		width: auto;
-	}
-
-	.navbar-toggle {
-		flex-shrink: 0;
-	}
 
 	.page-header {
 		padding: 160px 0 72px;
