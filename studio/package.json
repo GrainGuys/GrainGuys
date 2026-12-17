@@ -2,7 +2,6 @@
   "name": "grainguys-studio",
   "private": true,
   "version": "1.0.0",
-  "type": "module",
   "description": "GrainGuys Sanity Studio — content admin for blog (and future pages)",
   "scripts": {
     "dev": "sanity dev",

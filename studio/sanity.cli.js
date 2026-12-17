@@ -1,13 +1,7 @@
-import { defineCliConfig } from "sanity/cli";
-
-/**
- * Replace projectId after creating a free project at https://www.sanity.io/manage
- * Matching values belong in ../js/cms-config.js and ../cms/sanity.project.json
- */
-export default defineCliConfig({
+module.exports = {
   api: {
-    projectId: "YOUR_SANITY_PROJECT_ID",
+    projectId: "qp0bjeg6",
     dataset: "production",
   },
   studioHost: "grainguys",
-});
+};

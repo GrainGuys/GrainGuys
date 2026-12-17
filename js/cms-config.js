@@ -7,7 +7,7 @@
  */
 window.GRAINGUYS_CMS = {
   provider: "sanity",
-  projectId: "YOUR_SANITY_PROJECT_ID",
+  projectId: "qp0bjeg6",
   dataset: "production",
   apiVersion: "2025-01-01",
   useCdn: true,

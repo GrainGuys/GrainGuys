@@ -17,13 +17,13 @@ Projects schema exists in Studio for later; the site build for projects is not w
 
 ## One-time setup
 
-1. Create a free project at [sanity.io/manage](https://www.sanity.io/manage) (dataset: `production`).
-2. Copy the **Project ID** into all of:
+1. Sanity project is linked: **`qp0bjeg6`** / dataset **`production`**.
+2. Project id is already set in:
    - `cms/sanity.project.json`
    - `js/cms-config.js`
    - `studio/sanity.config.js`
    - `studio/sanity.cli.js`
-3. Install and run the studio:
+3. Install and run the studio (login required once on your machine):
 
 ```bash
 cd studio
