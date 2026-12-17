@@ -364,8 +364,6 @@ def head_block(
     <meta name="twitter:description" content="{esc(description)}">
     <meta name="twitter:image" content="{image}">
     <link rel="shortcut icon" type="image/x-icon" href="{prefix}images/favicon.png">
-    <link rel="preload" as="font" href="{prefix}fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="{prefix}fonts/inter-latin-700-normal.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{prefix}css/fonts.css">
     <link href="{prefix}css/bootstrap.min.css" rel="stylesheet" media="screen">
     <link href="{prefix}css/slicknav.min.css" rel="stylesheet">
@@ -379,30 +377,12 @@ def head_block(
 
 
 def preloader() -> str:
+    # CSS auto-hides .preloader; js/function.js removes the node after load.
     return """    <div class="preloader" aria-hidden="true">
         <div class="loading-container">
             <div class="loading"></div>
         </div>
-    </div>
-    <script>
-    (function () {
-      function dismissPreloader() {
-        var el = document.querySelector(".preloader");
-        if (!el || el.getAttribute("data-hidden")) return;
-        el.setAttribute("data-hidden", "true");
-        el.classList.add("preloader--done");
-        setTimeout(function () {
-          if (el && el.parentNode) el.parentNode.removeChild(el);
-        }, 400);
-      }
-      setTimeout(dismissPreloader, 1000);
-      if (document.readyState === "complete") {
-        dismissPreloader();
-      } else {
-        window.addEventListener("load", dismissPreloader);
-      }
-    })();
-    </script>"""
+    </div>"""
 
 
 def header_nav(prefix: str) -> str:
