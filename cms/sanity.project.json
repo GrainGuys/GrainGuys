@@ -1,0 +1,7 @@
+{
+  "projectId": "YOUR_SANITY_PROJECT_ID",
+  "dataset": "production",
+  "apiVersion": "2025-01-01",
+  "useCdn": true,
+  "notes": "Replace projectId after creating a free Sanity project. Keep studio/sanity.config.js, studio/sanity.cli.js, and js/cms-config.js in sync."
+}

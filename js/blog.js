@@ -1,9 +1,17 @@
 (function ($) {
   "use strict";
 
+  var listingBound = false;
+
   function initBlogListing() {
     var $grid = $("#blogPostGrid");
     if (!$grid.length) return;
+
+    // Allow re-init after CMS replaces cards
+    $grid.off(".ggBlog");
+    $(".blog-category-filters").off(".ggBlog");
+    $("#blogSearch").off(".ggBlog");
+    $("#blogLoadMore").off(".ggBlog");
 
     var $cards = $grid.find("[data-blog-card]");
     var $empty = $("#blogEmptyState");
@@ -39,6 +47,7 @@
     }
 
     function render() {
+      $cards = $grid.find("[data-blog-card]");
       var matched = [];
       $cards.each(function () {
         var $card = $(this);
@@ -66,7 +75,7 @@
       }
     }
 
-    $filters.on("click", function () {
+    $filters.on("click.ggBlog", function () {
       var $btn = $(this);
       activeCategory = normalize($btn.data("category")) || "all";
       visibleLimit = pageSize;
@@ -76,7 +85,7 @@
     });
 
     if ($search.length) {
-      $search.on("input", function () {
+      $search.on("input.ggBlog", function () {
         query = normalize($search.val());
         visibleLimit = pageSize;
         render();
@@ -84,26 +93,31 @@
     }
 
     if ($loadMoreBtn.length) {
-      $loadMoreBtn.on("click", function () {
+      $loadMoreBtn.on("click.ggBlog", function () {
         visibleLimit += pageSize;
         render();
       });
     }
 
-    var params = new URLSearchParams(window.location.search);
-    var initialCategory = normalize(params.get("category"));
-    if (initialCategory) {
-      var $match = $filters.filter(function () {
-        return normalize($(this).data("category")) === initialCategory;
-      });
-      if ($match.length) {
-        $match.trigger("click");
-        return;
+    if (!listingBound) {
+      var params = new URLSearchParams(window.location.search);
+      var initialCategory = normalize(params.get("category"));
+      listingBound = true;
+      if (initialCategory) {
+        var $match = $filters.filter(function () {
+          return normalize($(this).data("category")) === initialCategory;
+        });
+        if ($match.length) {
+          $match.trigger("click");
+          return;
+        }
       }
     }
 
     render();
   }
+
+  window.grainguysInitBlogListing = initBlogListing;
 
   $(function () {
     initBlogListing();
