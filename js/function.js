@@ -13,7 +13,7 @@
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Preloader Effect — backup; early vanilla dismiss runs in each HTML page */
+  /* Preloader Effect — CSS auto-hides; this is the JS backup dismiss */
   function hidePreloader() {
     var $preloader = $(".preloader");
     if (!$preloader.length || $preloader.data("hidden") || $preloader.hasClass("preloader--done")) {

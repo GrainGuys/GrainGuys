@@ -21,7 +21,7 @@ Static, multi-page marketing site (HTML/CSS/JS) for services, projects, testimon
 - **Admin CMS (Sanity)** for blog add/edit/remove — see [`cms/README.md`](cms/README.md) and [`docs/admin-cms.md`](docs/admin-cms.md) (requires Sanity project id)
 - SEO: unique meta, canonicals, Open Graph, `robots.txt`, `sitemap.xml`, JSON-LD
 - Performance: WebP images, self-hosted Inter (`css/fonts.css`), deferred non-critical JS/CSS
-- If the console shows Cloudflare Insights `beacon.min.js` CORS/SRI errors, see [`docs/cloudflare-web-analytics.md`](docs/cloudflare-web-analytics.md) (disable Web Analytics in the Cloudflare dashboard)
+- Cloudflare Insights `beacon.min.js` console noise: mitigated via `_headers` `no-transform` (and/or disable Web Analytics in the dashboard) — see [`docs/cloudflare-web-analytics.md`](docs/cloudflare-web-analytics.md)
 
 ---
 
