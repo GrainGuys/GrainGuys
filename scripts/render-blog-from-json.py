@@ -169,8 +169,6 @@ def render_article(article: dict, by_slug: dict) -> str:
     <meta name="twitter:description" content="{esc(seo_description)}">
     <meta name="twitter:image" content="{esc(og_image)}">
     <link rel="shortcut icon" type="image/x-icon" href="../images/favicon.png">
-    <link rel="preload" as="font" href="../fonts/inter-latin-400-normal.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="../fonts/inter-latin-700-normal.woff2" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/fonts.css">
     <link href="../css/bootstrap.min.css" rel="stylesheet" media="screen">
     <link href="../css/slicknav.min.css" rel="stylesheet">
@@ -191,25 +189,6 @@ def render_article(article: dict, by_slug: dict) -> str:
             <div class="loading"></div>
         </div>
     </div>
-    <script>
-    (function () {{
-      function dismissPreloader() {{
-        var el = document.querySelector(".preloader");
-        if (!el || el.getAttribute("data-hidden")) return;
-        el.setAttribute("data-hidden", "true");
-        el.classList.add("preloader--done");
-        setTimeout(function () {{
-          if (el && el.parentNode) el.parentNode.removeChild(el);
-        }}, 400);
-      }}
-      setTimeout(dismissPreloader, 1000);
-      if (document.readyState === "complete") {{
-        dismissPreloader();
-      }} else {{
-        window.addEventListener("load", dismissPreloader);
-      }}
-    }})();
-    </script>
     <header class="main-header">
         <div class="header-sticky">
             <nav class="navbar navbar-expand-lg">

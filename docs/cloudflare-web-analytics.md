@@ -18,4 +18,4 @@ You do **not** need the beacon for the site to work. Analytics can stay off.
 ## Not site bugs
 
 - `background.js` / `Promised response from onMessage listener` — browser **extension**, ignore.
-- Font preload unused warnings — addressed in-repo by loading `css/fonts.css` immediately after the Inter preloads.
+- Font / hero “preload was not used” warnings — Inter loads via early `css/fonts.css`; hero image is a CSS background (no image preload). Early inline preloader JS was removed to avoid FOUC “layout was forced” warnings; CSS + `function.js` dismiss the preloader.
